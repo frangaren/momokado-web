@@ -1,5 +1,5 @@
-import { SignUpRequest } from '@momokado/auth/sign-up/sign-up-request.dto';
-import { SignUpResponse } from '@momokado/auth/sign-up/sign-up-response.dto';
+import { SignUpRequest } from '@momokado/auth/services/sign-up/sign-up-request.dto';
+import { SignUpResponse } from '@momokado/auth/services/sign-up/sign-up-response.dto';
 import { API_URL } from '@momokado/common/api';
 import { UseMutationOptions, UseMutationResult, useMutation } from '@tanstack/react-query';
 import axios from 'axios';
