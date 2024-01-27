@@ -1,4 +1,4 @@
-import { SignUpRequest } from '@momokado/auth/sign-up/sign-up-request.dto';
+import { SignUpRequest } from '@momokado/auth/services/sign-up/sign-up-request.dto';
 import { AppContainer } from '@momokado/common/components/app-container/app-container';
 import { Bar } from '@momokado/common/components/bar/bar';
 import { Form } from '@momokado/common/components/forms/form/form';

@@ -2,6 +2,7 @@ import { Theme } from '@radix-ui/themes';
 import '@radix-ui/themes/styles.css';
 import type { Preview } from '@storybook/react';
 import React from 'react';
+import { BrowserRouter } from 'react-router-dom';
 
 const preview: Preview = {
     parameters: {
@@ -20,7 +21,9 @@ const preview: Preview = {
                 panelBackground="solid"
                 radius="large"
             >
-                <Story />
+                <BrowserRouter>
+                    <Story />
+                </BrowserRouter>
             </Theme>
         ),
     ],
