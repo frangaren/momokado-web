@@ -1,0 +1,65 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Common/Injection/How does it work?" />
+
+# How does injection work?
+
+## Defining injection slots
+
+Any component can opt to use slots with the `useInjectionSlots` hook. This hook receives the children of the component
+as input and returns an object that maps injection tokens to injected component. For example, in the code snippet below
+the component defines two slots: `title` and `body`. These slots can later be used in the component in the same way as
+the `children` prop.
+
+```tsx
+function Article({ children }: ArticleProps): React.ReactNode {
+    const { title, body } = useInjectionSlots(children);
+    return (
+        <Flex
+            direction="column"
+            asChild
+        >
+            <article>
+                <Heading>{title}</Heading>
+                <Text>{body}</Text>
+            </article>
+        </Flex>
+    );
+}
+```
+
+## Injecting into slots
+
+Clients of components that use slots can later define its values using the `InjectionSlot` component or a
+custom-provided injection slot (more on this later). For example, the code snippet below provides a value for both,
+the `title` and `body` slots, using this method.
+
+```tsx
+<Article>
+    <InjectionSlot token="title">Some Title</InjectionSlot>
+    <InjectionSlot token="body">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</InjectionSlot>
+</Article>
+```
+
+## Defining custom injection components
+
+Instead of using the `InjectionSlot` component it may be more elegant to define a custom injection component. This is
+the reason why `createInjectionSlot` exists. This function is a component factory that receives an argument, the
+token where to inject, and returns a component that injects its children into the slot identified by the token provided.
+Aditionally, an options object can be given as second argument. For example, in the code snippet below the `title` and
+`body` injection slots are wrapped in custom injection components.
+
+```tsx
+Article.Title = createInjectionSlot('title');
+Article.Body = createInjectionSlot('body');
+```
+
+These custom injection components can be used similarly to the `InjectionSlot` component. For example, the code snippet
+below is equivalent to the code snippet in the "Injecting into slots" section.
+
+```tsx
+<Article>
+    <ArticleTitle>Some Title</ArticleTitle>
+    <Article.Body>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Article.Body>
+</Article>
+```

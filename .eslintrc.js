@@ -13,6 +13,7 @@ module.exports = {
         'plugin:prettier/recommended',
         'plugin:react-hooks/recommended',
         'plugin:storybook/recommended',
+        'plugin:@tanstack/eslint-plugin-query/recommended',
     ],
     root: true,
     env: { browser: true, es2020: true },

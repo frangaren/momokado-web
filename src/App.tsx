@@ -17,12 +17,13 @@ function App() {
         >
             <Flex
                 direction="column"
-                gap="5"
+                gap="4"
                 my="auto"
             >
                 <Flex
                     direction="row"
                     justify="center"
+                    mb="5"
                 >
                     <img
                         src={logo}
@@ -59,7 +60,12 @@ function App() {
                         type="password"
                     />
                 </Flex>
-                <Button onClick={() => setCount(count => count + 1)}>count is {count}</Button>
+                <Button
+                    mt="5"
+                    onClick={() => setCount(count => count + 1)}
+                >
+                    count is {count}
+                </Button>
             </Flex>
         </Flex>
     );
