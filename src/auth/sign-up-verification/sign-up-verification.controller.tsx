@@ -10,7 +10,7 @@ export interface SignUpVerificationControllerProps {}
 /**
  * The sign up verification controller.
  */
-export function SignUpVerificationController(props: SignUpVerificationControllerProps): React.ReactNode {
+export function SignUpVerificationController(_props: SignUpVerificationControllerProps): React.ReactNode {
     const { state } = useLocation();
     return <SignUpVerificationView email={state?.email} />;
 }

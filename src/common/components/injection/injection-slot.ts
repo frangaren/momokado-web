@@ -49,21 +49,23 @@ export const INJECTION_TOKEN_PROVIDED_IN_PROPS = { [Symbol('TokenProvidedInProps
 /**
  * An injection slot without a binded injection token.
  */
-export type UnbindedInjectionSlot<P extends {} = {}> = ((props: InjectionSlotPropsWithToken & P) => React.ReactNode) & {
+export type UnbindedInjectionSlot<P extends object = object> = ((
+    props: InjectionSlotPropsWithToken & P,
+) => React.ReactNode) & {
     [INJECTION_SLOT]: typeof INJECTION_TOKEN_PROVIDED_IN_PROPS;
 };
 
 /**
  * An injection slot with a binded injection token.
  */
-export type BindedInjectionSlot<P extends {} = {}> = ((props: InjectionSlotProps & P) => React.ReactNode) & {
+export type BindedInjectionSlot<P extends object = object> = ((props: InjectionSlotProps & P) => React.ReactNode) & {
     [INJECTION_SLOT]: InjectionToken;
 };
 
 /**
  * An injection slot.
  */
-export type InjectionSlot<P extends {} = {}> = UnbindedInjectionSlot<P> | BindedInjectionSlot<P>;
+export type InjectionSlot<P extends object = object> = UnbindedInjectionSlot<P> | BindedInjectionSlot<P>;
 
 /**
  * An injection slot.

@@ -17,7 +17,7 @@ module.exports = {
     ],
     root: true,
     env: { browser: true, es2020: true },
-    ignorePatterns: ['dist', '.eslintrc.js'],
+    ignorePatterns: ['dist', '.eslintrc.cjs', 'vite.config.ts'],
     rules: {
         'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
         '@typescript-eslint/explicit-function-return-type': [
@@ -40,12 +40,7 @@ module.exports = {
             },
         ],
         '@typescript-eslint/no-namespace': 'off',
-        '@typescript-eslint/no-empty-interface': [
-            'error',
-            {
-                allowSingleExtends: true,
-            },
-        ],
+        '@typescript-eslint/no-empty-interface': 'off',
         '@typescript-eslint/no-non-null-assertion': 'off',
         '@typescript-eslint/no-explicit-any': 'off',
         '@typescript-eslint/prefer-nullish-coalescing': 'off',

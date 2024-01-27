@@ -9,6 +9,6 @@ export interface HomeViewProps {}
  * The home view.
  * @param props The props.
  */
-export function HomeView(props: HomeViewProps): React.ReactNode {
+export function HomeView(_props: HomeViewProps): React.ReactNode {
     return 'Home';
 }

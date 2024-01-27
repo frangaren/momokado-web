@@ -36,7 +36,7 @@ export function isInjectionSlotNode(node?: React.ReactNode | undefined): node is
  * @returns The injection token.
  */
 export function getInjectionSlotNodeToken(node: InjectionSlotNode): InjectionToken {
-    let mark = node.type[INJECTION_SLOT];
+    const mark = node.type[INJECTION_SLOT];
     if (mark === INJECTION_TOKEN_PROVIDED_IN_PROPS) {
         const props = node.props as InjectionSlotPropsWithToken;
         return props.token;

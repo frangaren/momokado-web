@@ -49,7 +49,7 @@ export interface FormProps<Values extends FormikValues> extends FormikConfig<Val
     /**
      * Submission handler
      */
-    onSubmit: (values: Values, formikHelpers: FormikHelpers<Values>) => void | Promise<any>;
+    onSubmit: (values: Values, formikHelpers: FormikHelpers<Values>) => undefined | Promise<any>;
 
     /**
      * A Yup Schema or a function that returns a Yup schema
@@ -60,7 +60,7 @@ export interface FormProps<Values extends FormikValues> extends FormikConfig<Val
      * Validation function. Must return an error object or promise that
      * throws an error object where that object keys map to corresponding value.
      */
-    validate?: (values: Values) => void | object | Promise<FormikErrors<Values>>;
+    validate?: (values: Values) => undefined | object | Promise<FormikErrors<Values>>;
 
     /** Tells Formik to validate the form on each input's onChange event */
     validateOnChange?: boolean;
@@ -72,7 +72,7 @@ export interface FormProps<Values extends FormikValues> extends FormikConfig<Val
     validateOnMount?: boolean;
 
     /** Tell Formik if initial form values are valid or not on first render */
-    isInitialValid?: boolean | ((props: {}) => boolean);
+    isInitialValid?: boolean | ((props: object) => boolean);
 
     /** Should Formik reset the form when new initialValues change */
     enableReinitialize?: boolean;

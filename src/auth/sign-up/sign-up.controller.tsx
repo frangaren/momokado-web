@@ -13,17 +13,18 @@ export interface SignUpControllerProps {}
 /**
  * The sign up controller.
  */
-export function SignUpController(props: SignUpControllerProps): React.ReactNode {
+export function SignUpController(_props: SignUpControllerProps): React.ReactNode {
     const navigate = useNavigate();
     const signUpMutation = useSignUpMutation();
     const doSubmit = React.useCallback(
         request => {
             signUpMutation.mutate(request, {
-                onSuccess: (response: SignUpResponse, request: SignUpRequest) =>
-                    navigate(`/sign-up/1`, { state: { id: response.id, email: request.email }, replace: true }),
+                onSuccess: (response: SignUpResponse, request: SignUpRequest) => {
+                    navigate(`/sign-up/1`, { state: { id: response.id, email: request.email }, replace: true });
+                },
             });
         },
-        [signUpMutation],
+        [signUpMutation, navigate],
     );
 
     return <SignUpView onSubmit={doSubmit} />;
