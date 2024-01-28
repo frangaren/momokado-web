@@ -49,7 +49,7 @@ export interface FormProps<Values extends FormikValues> extends FormikConfig<Val
     /**
      * Submission handler
      */
-    onSubmit: (values: Values, formikHelpers: FormikHelpers<Values>) => undefined | Promise<any>;
+    onSubmit: (values: Values, formikHelpers: FormikHelpers<Values>) => void | Promise<void>;
 
     /**
      * A Yup Schema or a function that returns a Yup schema
