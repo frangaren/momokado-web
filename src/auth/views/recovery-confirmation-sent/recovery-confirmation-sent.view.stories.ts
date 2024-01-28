@@ -1,4 +1,4 @@
-import { RecoveryConfirmationSentView } from '@momokado/auth/recovery-confirmation-sent/recovery-confirmation-sent.view';
+import { RecoveryConfirmationSentView } from '@momokado/auth/views/recovery-confirmation-sent/recovery-confirmation-sent.view';
 import { Meta, StoryObj } from '@storybook/react';
 
 const meta = {

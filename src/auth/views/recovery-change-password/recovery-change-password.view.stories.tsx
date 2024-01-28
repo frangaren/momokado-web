@@ -1,4 +1,4 @@
-import { RecoveryChangePasswordView } from '@momokado/auth/recovery-change-password/recovery-change-password.view';
+import { RecoveryChangePasswordView } from '@momokado/auth/views/recovery-change-password/recovery-change-password.view';
 import { Meta, StoryObj } from '@storybook/react';
 
 const meta = {

@@ -1,4 +1,4 @@
-import { SignUpVerificationSentView } from '@momokado/auth/sign-up-verification-sent/sign-up-verification-sent.view';
+import { SignUpVerificationSentView } from '@momokado/auth/views/sign-up-verification-sent/sign-up-verification-sent.view';
 import { Meta, StoryObj } from '@storybook/react';
 
 const meta = {

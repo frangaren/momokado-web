@@ -1,4 +1,4 @@
-import { RecoveryConfirmationSentView } from '@momokado/auth/recovery-confirmation-sent/recovery-confirmation-sent.view';
+import { RecoveryConfirmationSentView } from '@momokado/auth/views/recovery-confirmation-sent/recovery-confirmation-sent.view';
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 

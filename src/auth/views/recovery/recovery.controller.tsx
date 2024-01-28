@@ -1,5 +1,5 @@
-import { RecoveryView } from '@momokado/auth/recovery/recovery.view';
 import { useRequestRecoverMutation } from '@momokado/auth/services/request-recover/request-recover.mutation';
+import { RecoveryView } from '@momokado/auth/views/recovery/recovery.view';
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 

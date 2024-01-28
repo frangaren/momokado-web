@@ -1,7 +1,7 @@
 import { SignUpRequest } from '@momokado/auth/services/sign-up/sign-up-request.dto';
 import { SignUpResponse } from '@momokado/auth/services/sign-up/sign-up-response.dto';
 import { useSignUpMutation } from '@momokado/auth/services/sign-up/sign-up.mutation';
-import { SignUpView } from '@momokado/auth/sign-up/sign-up.view';
+import { SignUpView } from '@momokado/auth/views/sign-up/sign-up.view';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 

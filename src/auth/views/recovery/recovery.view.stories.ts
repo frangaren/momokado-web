@@ -1,13 +1,13 @@
-import { RecoveryCompleteView } from '@momokado/auth/recovery-complete/recovery-complete.view';
+import { RecoveryView } from '@momokado/auth/views/recovery/recovery.view';
 import { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-    title: 'Auth/Recovery complete',
-    component: RecoveryCompleteView,
+    title: 'Auth/Recovery',
+    component: RecoveryView,
     parameters: {},
     tags: ['autodocs'],
     argTypes: {},
-} satisfies Meta<typeof RecoveryCompleteView>;
+} satisfies Meta<typeof RecoveryView>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

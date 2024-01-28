@@ -1,6 +1,6 @@
 import { useVerifyMutation } from '@momokado/auth/services/verify/verify-mutation';
-import { SignUpVerificationFailureView } from '@momokado/auth/sign-up-verification-complete/sign-up-verification-failure.view';
-import { SignUpVerificationSuccessView } from '@momokado/auth/sign-up-verification-complete/sign-up-verification-success.view';
+import { SignUpVerificationFailureView } from '@momokado/auth/views/sign-up-verification-complete/sign-up-verification-failure.view';
+import { SignUpVerificationSuccessView } from '@momokado/auth/views/sign-up-verification-complete/sign-up-verification-success.view';
 import { jwtDecode } from 'jwt-decode';
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';

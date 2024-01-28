@@ -1,6 +1,6 @@
-import { RecoveryChangePasswordFailureView } from '@momokado/auth/recovery-change-password/recovery-change-password-failure.view';
-import { RecoveryChangePasswordView } from '@momokado/auth/recovery-change-password/recovery-change-password.view';
 import { useRecoverMutation } from '@momokado/auth/services/recover/recover.mutation';
+import { RecoveryChangePasswordFailureView } from '@momokado/auth/views/recovery-change-password/recovery-change-password-failure.view';
+import { RecoveryChangePasswordView } from '@momokado/auth/views/recovery-change-password/recovery-change-password.view';
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 

@@ -1,5 +1,5 @@
 import { useSignInMutation } from '@momokado/auth/services/sign-in/sign-in.mutation';
-import { SignInView } from '@momokado/auth/sign-in/sign-in.view';
+import { SignInView } from '@momokado/auth/views/sign-in/sign-in.view';
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 

@@ -1,4 +1,4 @@
-import { RecoveryCompleteView } from '@momokado/auth/recovery-complete/recovery-complete.view';
+import { RecoveryCompleteView } from '@momokado/auth/views/recovery-complete/recovery-complete.view';
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 
