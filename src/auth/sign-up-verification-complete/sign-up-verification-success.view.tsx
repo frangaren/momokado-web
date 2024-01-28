@@ -9,12 +9,17 @@ import { Link } from 'react-router-dom';
 /**
  * The props for the sign up verification success view.
  */
-export interface SignUpVerificationSuccessViewProps {}
+export interface SignUpVerificationSuccessViewProps {
+    /**
+     * The verified email.
+     */
+    email: string;
+}
 
 /**
  * The sign up verification success view.
  */
-export function SignUpVerificationSuccessView(_props: SignUpVerificationSuccessViewProps): React.ReactNode {
+export function SignUpVerificationSuccessView({ email }: SignUpVerificationSuccessViewProps): React.ReactNode {
     return (
         <AppContainer>
             <TopBar />
@@ -29,14 +34,17 @@ export function SignUpVerificationSuccessView(_props: SignUpVerificationSuccessV
                     in!
                 </Text>
                 <Bar direction="row">
-                    <Bar.End>
+                    <Bar.Center>
                         <Button asChild>
-                            <Link to="/sign-in">
+                            <Link
+                                to="/sign-in"
+                                state={{ email: email }}
+                            >
                                 <RocketIcon />
                                 Start learning
                             </Link>
                         </Button>
-                    </Bar.End>
+                    </Bar.Center>
                 </Bar>
             </Flex>
         </AppContainer>

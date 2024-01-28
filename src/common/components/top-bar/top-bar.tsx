@@ -10,32 +10,32 @@ export interface TopBarProps {
     /**
      * Should show the sign in button?
      */
-    showSignIn?: boolean;
+    withSignIn?: boolean;
 
     /**
      * Should show the sign out button?
      */
-    showSignUp?: boolean;
+    withSignUp?: boolean;
 
     /**
      * Should show the sign out button?
      */
-    showSignOut?: boolean;
+    withSignOut?: boolean;
 
     /**
      * Should hide the logo?
      */
-    hideLogo?: boolean;
+    withoutLogo?: boolean;
 }
 
 /**
  * The top bar of the application.
  */
 export function TopBar({
-    showSignIn = false,
-    showSignOut = false,
-    showSignUp = false,
-    hideLogo = false,
+    withSignIn = false,
+    withSignOut = false,
+    withSignUp = false,
+    withoutLogo = false,
 }: TopBarProps): React.ReactNode {
     return (
         <Bar
@@ -49,13 +49,13 @@ export function TopBar({
             }}
             my="9"
         >
-            {!hideLogo && <Logo />}
+            {!withoutLogo && <Logo />}
             <Bar.End>
                 <Flex
                     direction="row"
                     gap="2"
                 >
-                    {showSignIn && (
+                    {withSignIn && (
                         <Button
                             variant="soft"
                             asChild
@@ -63,12 +63,12 @@ export function TopBar({
                             <Link to="/sign-in">Sign In</Link>
                         </Button>
                     )}
-                    {showSignUp && (
+                    {withSignUp && (
                         <Button asChild>
                             <Link to="/sign-up">Sign Up</Link>
                         </Button>
                     )}
-                    {showSignOut && <Button variant="soft">Sign Out</Button>}
+                    {withSignOut && <Button variant="soft">Sign Out</Button>}
                 </Flex>
             </Bar.End>
         </Bar>

@@ -24,12 +24,17 @@ export interface SignInViewProps {
      * Has there been some error during sign in?
      */
     isError?: boolean;
+
+    /**
+     * The initial email.
+     */
+    initialEmail?: string;
 }
 
 /**
  * The sign in view.
  */
-export function SignInView({ onSubmit, isError }: SignInViewProps): React.ReactNode {
+export function SignInView({ onSubmit, isError, initialEmail = '' }: SignInViewProps): React.ReactNode {
     const doSubmit = React.useCallback(
         value =>
             onSubmit?.({
@@ -45,60 +50,66 @@ export function SignInView({ onSubmit, isError }: SignInViewProps): React.ReactN
             <Form
                 title="Sign in"
                 initialValues={{
-                    email: '',
+                    email: initialEmail,
                     password: '',
-                    repeatPassword: '',
                 }}
                 validateOnMount
                 onSubmit={doSubmit}
             >
-                <>
-                    <TextField
-                        name="email"
-                        title="Email"
-                        validate={validateEmail}
-                        type="text"
-                    />
-                    <TextField
-                        name="password"
-                        title="Password"
-                        type="password"
-                    />
-                    <Text>
-                        Did you forget your password?{' '}
-                        <Link asChild>
-                            <RouterLink to="/recovery">Recover it here</RouterLink>
-                        </Link>
-                        .
-                    </Text>
-                    {isError && (
-                        <Text
-                            size="1"
-                            color="red"
-                        >
-                            The email or password provided is incorrect.
-                        </Text>
-                    )}
-                    <Bar>
-                        <Bar.Start>
-                            <Button
-                                variant="soft"
-                                type="button"
-                                asChild
-                            >
-                                <RouterLink to="/">
-                                    <HomeIcon /> Back to home
+                {({ values }) => (
+                    <>
+                        <TextField
+                            name="email"
+                            title="Email"
+                            validate={validateEmail}
+                            type="text"
+                        />
+                        <TextField
+                            name="password"
+                            title="Password"
+                            type="password"
+                        />
+                        <Text>
+                            Did you forget your password?{' '}
+                            <Link asChild>
+                                <RouterLink
+                                    to="/recovery"
+                                    state={{ email: values.email }}
+                                >
+                                    Recover it here
                                 </RouterLink>
-                            </Button>
-                        </Bar.Start>
-                        <Bar.End>
-                            <SubmitButton>
-                                <LockOpen2Icon />
-                                Sign in
-                            </SubmitButton>
-                        </Bar.End>
-                    </Bar>
-                </>
+                            </Link>
+                            .
+                        </Text>
+                        {isError && (
+                            <Text
+                                size="1"
+                                color="red"
+                            >
+                                The email or password provided is incorrect.
+                            </Text>
+                        )}
+                        <Bar>
+                            <Bar.Start>
+                                <Button
+                                    variant="soft"
+                                    type="button"
+                                    asChild
+                                >
+                                    <RouterLink to="/">
+                                        <HomeIcon /> Back to home
+                                    </RouterLink>
+                                </Button>
+                            </Bar.Start>
+                            <Bar.End>
+                                <SubmitButton>
+                                    <LockOpen2Icon />
+                                    Sign in
+                                </SubmitButton>
+                            </Bar.End>
+                        </Bar>
+                    </>
+                )}
             </Form>
         </AppContainer>
     );

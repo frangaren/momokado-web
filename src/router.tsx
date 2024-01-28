@@ -1,3 +1,7 @@
+import { RecoveryChangePasswordController } from '@momokado/auth/recovery-change-password/recover-change-password.controller';
+import { RecoveryCompleteController } from '@momokado/auth/recovery-complete/recovery-complete.controller';
+import { RecoveryConfirmationSentController } from '@momokado/auth/recovery-confirmation-sent/recovery-confirmation-sent.controller';
+import { RecoveryController } from '@momokado/auth/recovery/recovery.controller';
 import { SignInController } from '@momokado/auth/sign-in/sign-in.controller';
 import { SignUpVerificationController } from '@momokado/auth/sign-up-verification-complete/sign-up-verification.controller';
 import { SignUpVerificationSentController } from '@momokado/auth/sign-up-verification-sent/sign-up-verification-sent.controller';
@@ -27,5 +31,21 @@ export const router = createBrowserRouter([
     {
         path: '/sign-in',
         element: <SignInController />,
+    },
+    {
+        path: '/recovery',
+        element: <RecoveryController />,
+    },
+    {
+        path: '/recovery/1',
+        element: <RecoveryConfirmationSentController />,
+    },
+    {
+        path: '/recovery/2',
+        element: <RecoveryChangePasswordController />,
+    },
+    {
+        path: '/recovery/3',
+        element: <RecoveryCompleteController />,
     },
 ]);

@@ -2,7 +2,7 @@ import { VerifyRequest } from '@momokado/auth/services/verify/verify-request.dto
 import { VerifyResponse } from '@momokado/auth/services/verify/verify-response.dto';
 import { API_URL } from '@momokado/common/api';
 import { UseMutationOptions, UseMutationResult, useMutation } from '@tanstack/react-query';
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 
 /**
  * The URL of the verify endpoint.
@@ -15,8 +15,8 @@ const VERIFY_URL = `${API_URL}/1/auth/accounts/verifications`;
  * @return A verify mutation.
  */
 export function useVerifyMutation(
-    options?: UseMutationOptions<VerifyResponse, Error, VerifyRequest>,
-): UseMutationResult<VerifyResponse, Error, VerifyRequest> {
+    options?: UseMutationOptions<VerifyResponse, AxiosError, VerifyRequest>,
+): UseMutationResult<VerifyResponse, AxiosError, VerifyRequest> {
     const mutation = useMutation({
         mutationFn: request =>
             axios

@@ -6,12 +6,12 @@ import { Button, Flex, Heading, Link, Text } from '@radix-ui/themes';
 import React from 'react';
 
 /**
- * The props for the sign up verification success view.
+ * The props for the sign up verification failure view.
  */
 export interface SignUpVerificationFailureViewProps {}
 
 /**
- * The sign up verification success view.
+ * The sign up verification failure view.
  */
 export function SignUpVerificationFailureView(_props: SignUpVerificationFailureViewProps): React.ReactNode {
     return (

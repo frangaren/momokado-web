@@ -23,7 +23,7 @@ export interface FormProps<Values extends FormikValues> extends FormikConfig<Val
     /**
      * The fields of the form.
      */
-    children?: ((props: FormikProps<Values>) => React.ReactNode) | React.ReactNode | undefined;
+    children?: ((props: FormikProps<Values>) => React.ReactNode) | React.ReactNode[] | React.ReactNode | undefined;
 
     /**
      * Initial values of the form
