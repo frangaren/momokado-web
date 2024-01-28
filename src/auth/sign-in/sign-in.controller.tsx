@@ -1,7 +1,7 @@
 import { useSignInMutation } from '@momokado/auth/services/sign-in/sign-in.mutation';
 import { SignInView } from '@momokado/auth/sign-in/sign-in.view';
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 /**
  * The props for the sign in controller.
@@ -12,6 +12,7 @@ export interface SignInControllerProps {}
  * The controller for the sign in page.
  */
 export function SignInController(_props: SignInControllerProps): React.ReactNode {
+    const { state } = useLocation();
     const navigate = useNavigate();
     const { mutate: signIn, isError } = useSignInMutation();
     const doSubmit = React.useCallback(
@@ -33,6 +34,7 @@ export function SignInController(_props: SignInControllerProps): React.ReactNode
         <SignInView
             onSubmit={doSubmit}
             isError={isError}
+            initialEmail={state?.email ?? ''}
         />
     );
 }

@@ -3,7 +3,7 @@
  */
 export interface SignUpResponse {
     /**
-     * The email.
+     * The id.
      */
     id: string;
 }

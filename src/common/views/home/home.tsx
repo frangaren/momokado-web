@@ -21,8 +21,8 @@ export function HomeView(_props: HomeViewProps): React.ReactNode {
     return (
         <AppContainer>
             <TopBar
-                showSignIn
-                showSignUp
+                withSignIn
+                withSignUp
             />
             <Flex
                 direction="column"
