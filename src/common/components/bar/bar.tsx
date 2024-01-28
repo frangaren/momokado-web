@@ -1,13 +1,13 @@
 import { SlottedComponentProps } from '@momokado/common/components/injection/injection-slot';
 import { createInjectionSlot } from '@momokado/common/components/injection/injection-slot.factory';
 import { useInjectionSlots } from '@momokado/common/components/injection/use-injection-slots';
-import { Flex, MarginProps, Responsive } from '@radix-ui/themes';
+import { Flex, LayoutProps, MarginProps, Responsive } from '@radix-ui/themes';
 import React, { HTMLAttributes } from 'react';
 
 /**
  * The props of a bar.
  */
-export interface BarProps extends SlottedComponentProps, MarginProps, HTMLAttributes<HTMLDivElement> {
+export interface BarProps extends SlottedComponentProps, MarginProps, LayoutProps, HTMLAttributes<HTMLDivElement> {
     direction?: Responsive<'row' | 'column'>;
     gap?: Responsive<'0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'>;
     align?: 'start' | 'center' | 'end' | 'baseline' | 'stretch';
@@ -22,7 +22,7 @@ export function Bar({ direction = 'row', gap, align = 'center', children, ...pro
         <Flex
             direction={direction}
             gap={gap}
-            align={align}
+            align="stretch"
             style={{ overflow: 'auto' }}
             {...props}
         >

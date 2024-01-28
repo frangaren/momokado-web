@@ -1,11 +1,11 @@
 import logoImage from '@momokado/assets/logo.svg';
-import { Box } from '@radix-ui/themes';
-import React from 'react';
+import { Box, LayoutProps, MarginProps } from '@radix-ui/themes';
+import React, { HTMLAttributes } from 'react';
 
 /**
  * The props for the logo
  */
-export interface LogoProps {
+export interface LogoProps extends MarginProps, LayoutProps, HTMLAttributes<HTMLImageElement> {
     /**
      * The size of the logo.
      */
@@ -15,12 +15,13 @@ export interface LogoProps {
 /**
  * The logo of the application.
  */
-export function Logo({ size = '9' }: LogoProps): React.ReactNode {
+export function Logo({ size = '9', ...props }: LogoProps): React.ReactNode {
     return (
         <Box
             width="auto"
             height={size}
             asChild
+            {...props}
         >
             <img
                 src={logoImage}
