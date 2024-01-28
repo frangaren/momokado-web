@@ -37,7 +37,7 @@ export function RecoveryChangePasswordController(_props: RecoveryChangePasswordC
                 },
             );
         },
-        [recover, navigate, recoveryToken],
+        [recover, navigate, recoveryToken, email],
     );
 
     if (isError) return <RecoveryChangePasswordFailureView />;
