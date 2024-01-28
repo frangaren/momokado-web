@@ -1,4 +1,4 @@
-import { useRecoverMutation } from '@momokado/auth/services/recover/recover.mutation';
+import { useRecoverMutation } from '@momokado/auth/api/recover/recover.mutation';
 import { RecoveryChangePasswordFailureView } from '@momokado/auth/views/recovery-change-password/recovery-change-password-failure.view';
 import { RecoveryChangePasswordView } from '@momokado/auth/views/recovery-change-password/recovery-change-password.view';
 import React from 'react';

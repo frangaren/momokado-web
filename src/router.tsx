@@ -6,14 +6,14 @@ import { SignInController } from '@momokado/auth/views/sign-in/sign-in.controlle
 import { SignUpVerificationController } from '@momokado/auth/views/sign-up-verification-complete/sign-up-verification.controller';
 import { SignUpVerificationSentController } from '@momokado/auth/views/sign-up-verification-sent/sign-up-verification-sent.controller';
 import { SignUpController } from '@momokado/auth/views/sign-up/sign-up.controller';
-import { HomeView } from '@momokado/common/views/home/home';
+import { HomeController } from '@momokado/common/views/home/home.controller';
 import { NotFoundController } from '@momokado/common/views/not-found/not-found.controller';
 import { createBrowserRouter } from 'react-router-dom';
 
 export const router = createBrowserRouter([
     {
         path: '/',
-        element: <HomeView />,
+        element: <HomeController />,
         errorElement: <NotFoundController />,
     },
     {

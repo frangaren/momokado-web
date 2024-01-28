@@ -1,7 +1,8 @@
-import { useSignInMutation } from '@momokado/auth/services/sign-in/sign-in.mutation';
+import { useSignInMutation } from '@momokado/auth/api/sign-in/sign-in.mutation';
+import { useAuth } from '@momokado/auth/hooks/use-auth/use-auth';
 import { SignInView } from '@momokado/auth/views/sign-in/sign-in.view';
 import React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 
 /**
  * The props for the sign in controller.
@@ -12,6 +13,7 @@ export interface SignInControllerProps {}
  * The controller for the sign in page.
  */
 export function SignInController(_props: SignInControllerProps): React.ReactNode {
+    const { isSignedIn } = useAuth();
     const { state } = useLocation();
     const navigate = useNavigate();
     const { mutate: signIn, isError } = useSignInMutation();
@@ -30,6 +32,8 @@ export function SignInController(_props: SignInControllerProps): React.ReactNode
         },
         [signIn, navigate],
     );
+
+    if (isSignedIn) return <Navigate to="/" />;
     return (
         <SignInView
             onSubmit={doSubmit}

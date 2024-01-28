@@ -1,5 +1,6 @@
-import { RecoverRequest } from '@momokado/auth/services/recover/recover-request.dto';
-import { RecoverResponse } from '@momokado/auth/services/recover/recover-response.dto';
+import { RecoverRequest } from '@momokado/auth/api/recover/recover-request.dto';
+import { RecoverResponse } from '@momokado/auth/api/recover/recover-response.dto';
+import { RETRY_UNAUTHORIZED } from '@momokado/auth/hooks/use-auth/axios-options';
 import { API_URL } from '@momokado/common/api';
 import { UseMutationOptions, UseMutationResult, useMutation } from '@tanstack/react-query';
 import axios, { AxiosError } from 'axios';
@@ -23,7 +24,7 @@ export function useRecoverMutation(
                 .put(
                     RECOVER_URL,
                     { password: request.password },
-                    { headers: { Authorization: `Bearer ${request.token}` } },
+                    { headers: { Authorization: `Bearer ${request.token}` }, [RETRY_UNAUTHORIZED]: false },
                 )
                 .then(response => response.data),
         ...options,

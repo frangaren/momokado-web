@@ -1,4 +1,4 @@
-import { useVerifyMutation } from '@momokado/auth/services/verify/verify-mutation';
+import { useVerifyMutation } from '@momokado/auth/api/verify/verify-mutation';
 import { SignUpVerificationFailureView } from '@momokado/auth/views/sign-up-verification-complete/sign-up-verification-failure.view';
 import { SignUpVerificationSuccessView } from '@momokado/auth/views/sign-up-verification-complete/sign-up-verification-success.view';
 import { jwtDecode } from 'jwt-decode';

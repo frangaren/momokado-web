@@ -9,15 +9,15 @@ import React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 
 /**
- * The props for the home view.
+ * The props for the signed out home view.
  */
-export interface HomeViewProps {}
+export interface SignedOutHomeViewProps {}
 
 /**
- * The home view.
+ * The signed out home view.
  * @param props The props.
  */
-export function HomeView(_props: HomeViewProps): React.ReactNode {
+export function SignedOutHomeView(_props: SignedOutHomeViewProps): React.ReactNode {
     return (
         <AppContainer>
             <TopBar

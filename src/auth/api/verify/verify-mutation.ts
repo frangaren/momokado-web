@@ -1,5 +1,6 @@
-import { VerifyRequest } from '@momokado/auth/services/verify/verify-request.dto';
-import { VerifyResponse } from '@momokado/auth/services/verify/verify-response.dto';
+import { VerifyRequest } from '@momokado/auth/api/verify/verify-request.dto';
+import { VerifyResponse } from '@momokado/auth/api/verify/verify-response.dto';
+import { RETRY_UNAUTHORIZED } from '@momokado/auth/hooks/use-auth/axios-options';
 import { API_URL } from '@momokado/common/api';
 import { UseMutationOptions, UseMutationResult, useMutation } from '@tanstack/react-query';
 import axios, { AxiosError } from 'axios';
@@ -22,6 +23,7 @@ export function useVerifyMutation(
             axios
                 .post(VERIFY_URL, undefined, {
                     headers: { Authorization: `Bearer ${request.token}` },
+                    [RETRY_UNAUTHORIZED]: false,
                 })
                 .then(response => response.data),
         ...options,

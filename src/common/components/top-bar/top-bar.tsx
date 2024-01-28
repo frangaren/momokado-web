@@ -1,6 +1,7 @@
 import { Bar } from '@momokado/common/components/bar/bar';
 import { Logo } from '@momokado/common/components/logo/logo';
 import { Button, Flex } from '@radix-ui/themes';
+import { useCallback } from 'react';
 import { Link } from 'react-router-dom';
 
 /**
@@ -26,6 +27,11 @@ export interface TopBarProps {
      * Should hide the logo?
      */
     withoutLogo?: boolean;
+
+    /**
+     * On sign out event.
+     */
+    onSignOut?: () => void;
 }
 
 /**
@@ -36,7 +42,9 @@ export function TopBar({
     withSignOut = false,
     withSignUp = false,
     withoutLogo = false,
+    onSignOut,
 }: TopBarProps): React.ReactNode {
+    const doSignOut = useCallback(() => onSignOut?.(), [onSignOut]);
     return (
         <Bar
             direction={{
@@ -68,7 +76,14 @@ export function TopBar({
                             <Link to="/sign-up">Sign Up</Link>
                         </Button>
                     )}
-                    {withSignOut && <Button variant="soft">Sign Out</Button>}
+                    {withSignOut && (
+                        <Button
+                            variant="soft"
+                            onClick={doSignOut}
+                        >
+                            Sign Out
+                        </Button>
+                    )}
                 </Flex>
             </Bar.End>
         </Bar>
