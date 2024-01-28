@@ -7,9 +7,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 /**
- * The props for the sign up verification success view.
+ * The props for the verification success signed out view.
  */
-export interface SignUpVerificationSuccessViewProps {
+export interface VerificationSuccessSignedOutViewProps {
     /**
      * The verified email.
      */
@@ -17,9 +17,9 @@ export interface SignUpVerificationSuccessViewProps {
 }
 
 /**
- * The sign up verification success view.
+ * The sign up verification success signed out view.
  */
-export function SignUpVerificationSuccessView({ email }: SignUpVerificationSuccessViewProps): React.ReactNode {
+export function VerificationSuccessSignedOutView({ email }: VerificationSuccessSignedOutViewProps): React.ReactNode {
     return (
         <AppContainer>
             <TopBar />
@@ -29,9 +29,9 @@ export function SignUpVerificationSuccessView({ email }: SignUpVerificationSucce
             >
                 <Heading>いらっしゃいませ！</Heading>
                 <Text style={{ textAlign: 'justify' }}>
-                    That means welcome! You successfully reached the end of the sign up proccess, and that means your
-                    learning journey is going to start real soon. Indeed, as soon as you press the button below and sign
-                    in!
+                    That means welcome! You successfully reached the end of the proccess. That means you are all set up
+                    to learn amazing things with Momokado. When you are ready, press the button below to go to the sign
+                    in page!
                 </Text>
                 <Bar direction="row">
                     <Bar.Center>

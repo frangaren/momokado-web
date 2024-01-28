@@ -6,14 +6,14 @@ import { Button, Flex, Heading, Link, Text } from '@radix-ui/themes';
 import React from 'react';
 
 /**
- * The props for the sign up verification failure view.
+ * The props for the verification failure view.
  */
-export interface SignUpVerificationFailureViewProps {}
+export interface VerificationFailureViewProps {}
 
 /**
- * The sign up verification failure view.
+ * The verification failure view.
  */
-export function SignUpVerificationFailureView(_props: SignUpVerificationFailureViewProps): React.ReactNode {
+export function VerificationFailureView(_props: VerificationFailureViewProps): React.ReactNode {
     return (
         <AppContainer>
             <TopBar />
@@ -23,7 +23,7 @@ export function SignUpVerificationFailureView(_props: SignUpVerificationFailureV
             >
                 <Heading>しまった！</Heading>
                 <Text style={{ textAlign: 'justify' }}>
-                    Oh no! There was a problem validating your account, please contact support at{' '}
+                    Oh no! There was a problem verifying your account, please contact support at{' '}
                     <Link href="mailto:support@momokado.com">support@momokado.com</Link> and we will work towards fixing
                     it.
                 </Text>

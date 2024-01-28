@@ -25,7 +25,7 @@ export function SignInController(_props: SignInControllerProps): React.ReactNode
                 },
                 onError: error => {
                     if (error.response?.status === 403) {
-                        navigate('/sign-up/1', { state: { email: request.email }, replace: true });
+                        navigate('/verify', { state: { email: request.email }, replace: true });
                     }
                 },
             });

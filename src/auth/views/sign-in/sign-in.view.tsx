@@ -5,7 +5,7 @@ import { Form } from '@momokado/common/components/forms/form/form';
 import { SubmitButton } from '@momokado/common/components/forms/submit-button/submit-button';
 import { TextField } from '@momokado/common/components/forms/text-field/text-field';
 import { TopBar } from '@momokado/common/components/top-bar/top-bar';
-import { HomeIcon, LockOpen2Icon } from '@radix-ui/react-icons';
+import { EnterIcon, HomeIcon } from '@radix-ui/react-icons';
 import { Button, Link, Text } from '@radix-ui/themes';
 import { isEmail } from 'class-validator';
 import React from 'react';
@@ -103,7 +103,7 @@ export function SignInView({ onSubmit, isError, initialEmail = '' }: SignInViewP
                             </Bar.Start>
                             <Bar.End>
                                 <SubmitButton>
-                                    <LockOpen2Icon />
+                                    <EnterIcon />
                                     Sign in
                                 </SubmitButton>
                             </Bar.End>

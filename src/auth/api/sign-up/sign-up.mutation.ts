@@ -19,7 +19,7 @@ export function useSignUpMutation(
     options?: UseMutationOptions<SignUpResponse, AxiosError, SignUpRequest>,
 ): UseMutationResult<SignUpResponse, AxiosError, SignUpRequest> {
     const mutation = useMutation({
-        mutationFn: (request: SignUpRequest) =>
+        mutationFn: request =>
             axios.post(SIGN_UP_URL, request, { [RETRY_UNAUTHORIZED]: false }).then(response => response.data),
         ...options,
     });

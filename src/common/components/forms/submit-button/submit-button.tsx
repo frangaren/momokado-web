@@ -16,11 +16,11 @@ export interface SubmitButtonProps {
  * A submit button.
  */
 export function SubmitButton({ children = 'Submit' }: SubmitButtonProps): React.ReactNode {
-    const { isValid } = useFormikContext();
+    const { isValid, dirty } = useFormikContext();
     return (
         <Button
             type="submit"
-            disabled={!isValid}
+            disabled={!isValid || !dirty}
         >
             {children}
         </Button>
