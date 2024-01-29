@@ -15,5 +15,5 @@ export interface Account {
     /**
      * Is the email verified?
      */
-    verified: boolean;
+    isVerified: boolean;
 }

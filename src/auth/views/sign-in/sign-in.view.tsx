@@ -21,11 +21,6 @@ export interface SignInViewProps {
     onSubmit?: (data: SignInRequest) => void | Promise<void>;
 
     /**
-     * Has there been some error during sign in?
-     */
-    isError?: boolean;
-
-    /**
      * The initial email.
      */
     initialEmail?: string;
@@ -34,7 +29,7 @@ export interface SignInViewProps {
 /**
  * The sign in view.
  */
-export function SignInView({ onSubmit, isError, initialEmail = '' }: SignInViewProps): React.ReactNode {
+export function SignInView({ onSubmit, initialEmail = '' }: SignInViewProps): React.ReactNode {
     const doSubmit = React.useCallback(
         value =>
             onSubmit?.({
@@ -81,14 +76,6 @@ export function SignInView({ onSubmit, isError, initialEmail = '' }: SignInViewP
                             </Link>
                             .
                         </Text>
-                        {isError && (
-                            <Text
-                                size="1"
-                                color="red"
-                            >
-                                The email or password provided is incorrect.
-                            </Text>
-                        )}
                         <Bar>
                             <Bar.Start>
                                 <Button

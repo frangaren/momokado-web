@@ -1,0 +1,8 @@
+.notification {
+    transition: transform 0.5s cubic-bezier(0.5, -1, 0.5, 2);
+    transform: translateY(-100%) scale(0);
+}
+
+.notification--visible {
+    transform: translateY(0) scale(1);
+}

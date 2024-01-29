@@ -1,4 +1,5 @@
 import { ChangeEmailController } from '@momokado/auth/views/change-email/change-email.controller';
+import { ChangePasswordController } from '@momokado/auth/views/change-password/change-password.controller';
 import { RecoveryChangePasswordController } from '@momokado/auth/views/recovery-change-password/recover-change-password.controller';
 import { RecoveryCompleteController } from '@momokado/auth/views/recovery-complete/recovery-complete.controller';
 import { RecoveryConfirmationSentController } from '@momokado/auth/views/recovery-confirmation-sent/recovery-confirmation-sent.controller';
@@ -52,5 +53,9 @@ export const router = createBrowserRouter([
     {
         path: '/change-email',
         element: <ChangeEmailController />,
+    },
+    {
+        path: '/change-password',
+        element: <ChangePasswordController />,
     },
 ]);

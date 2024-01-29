@@ -1,4 +1,5 @@
 import { AuthProvider } from '@momokado/auth/hooks/use-auth/auth.provider';
+import { NotificationProvider } from '@momokado/common/notifications/notification.provider';
 import '@momokado/index.css';
 import { router } from '@momokado/router';
 import { Theme } from '@radix-ui/themes';
@@ -21,7 +22,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         >
             <AuthProvider>
                 <QueryClientProvider client={queryClient}>
-                    <RouterProvider router={router} />
+                    <NotificationProvider>
+                        <RouterProvider router={router} />
+                    </NotificationProvider>
                 </QueryClientProvider>
             </AuthProvider>
         </Theme>

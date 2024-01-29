@@ -3,6 +3,7 @@ import { useRetrieveAccountQuery } from '@momokado/auth/api/retrieve-account/ret
 import { useSignOutMutation } from '@momokado/auth/api/sign-out/sign-out.mutation';
 import { useAuth } from '@momokado/auth/hooks/use-auth/use-auth';
 import { ChangeEmailView } from '@momokado/auth/views/change-email/change-email.view';
+import { useNotify } from '@momokado/common/notifications/use-notify';
 import React, { useCallback } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 
@@ -16,12 +17,13 @@ export interface ChangeEmailControllerProps {}
  */
 export function ChangeEmailController(_props: ChangeEmailControllerProps): React.ReactNode {
     const navigate = useNavigate();
+    const notify = useNotify();
 
     const { isSignedOut, accountId } = useAuth();
 
     const { data: account, isFetched } = useRetrieveAccountQuery(accountId!, { enabled: accountId !== undefined });
 
-    const { mutate: changeEmail, isError } = useChangeEmailMutation();
+    const { mutate: changeEmail } = useChangeEmailMutation();
     const doSubmit = React.useCallback(
         request => {
             changeEmail(
@@ -30,10 +32,13 @@ export function ChangeEmailController(_props: ChangeEmailControllerProps): React
                     onSuccess: () => {
                         navigate('/verify', { state: { email: request.newEmail } });
                     },
+                    onError: () => {
+                        notify({ type: 'error', text: 'The password provided is not correct.' });
+                    },
                 },
             );
         },
-        [changeEmail, accountId],
+        [changeEmail, accountId, navigate, notify],
     );
 
     const { mutate: signOut } = useSignOutMutation();
@@ -46,7 +51,6 @@ export function ChangeEmailController(_props: ChangeEmailControllerProps): React
         return (
             <ChangeEmailView
                 initialEmail={account?.email}
-                isError={isError}
                 onSignOut={doSignOut}
                 onSubmit={doSubmit}
             />

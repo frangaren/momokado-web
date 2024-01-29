@@ -5,7 +5,7 @@ import { SubmitButton } from '@momokado/common/components/forms/submit-button/su
 import { TextField } from '@momokado/common/components/forms/text-field/text-field';
 import { TopBar } from '@momokado/common/components/top-bar/top-bar';
 import { ArrowRightIcon, HomeIcon } from '@radix-ui/react-icons';
-import { Button, Text } from '@radix-ui/themes';
+import { Button } from '@radix-ui/themes';
 import { isEmail } from 'class-validator';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -18,11 +18,6 @@ export interface ChangeEmailViewProps {
      * The initial email.
      */
     initialEmail?: string;
-
-    /**
-     * Is there an error with the password?
-     */
-    isError?: boolean;
 
     /**
      * Sign out event.
@@ -38,12 +33,7 @@ export interface ChangeEmailViewProps {
 /**
  * The change email view.
  */
-export function ChangeEmailView({
-    initialEmail = '',
-    onSignOut,
-    onSubmit,
-    isError = false,
-}: ChangeEmailViewProps): React.ReactNode {
+export function ChangeEmailView({ initialEmail = '', onSignOut, onSubmit }: ChangeEmailViewProps): React.ReactNode {
     const doSignOut = React.useCallback(() => onSignOut?.(), [onSignOut]);
     const doSubmit = React.useCallback(values => onSubmit?.(values), [onSubmit]);
     return (
@@ -74,14 +64,6 @@ export function ChangeEmailView({
                     description="We want to confirm that it is really you doing the change!"
                     type="password"
                 />
-                {isError && (
-                    <Text
-                        size="1"
-                        color="red"
-                    >
-                        The password provided is incorrect.
-                    </Text>
-                )}
                 <Bar>
                     <Bar.Start>
                         <Button

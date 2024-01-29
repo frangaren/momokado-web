@@ -5,7 +5,7 @@
 }
 
 .top-bar__settings-button .top-bar__settings-avatar {
-    transition: 0.2s cubic-bezier(0.5, -2, 0.5, 3);
+    transition: transform 0.5s cubic-bezier(0.5, -1, 0.5, 2);
 }
 
 .top-bar__settings-button:hover .top-bar__settings-avatar,
