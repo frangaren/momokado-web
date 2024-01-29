@@ -1,9 +1,8 @@
 import { useChangePasswordMutation } from '@momokado/auth/api/change-password/change-password.mutation';
-import { useSignOutMutation } from '@momokado/auth/api/sign-out/sign-out.mutation';
 import { useAuth } from '@momokado/auth/hooks/use-auth/use-auth';
 import { ChangePasswordView } from '@momokado/auth/views/change-password/change-password.view';
 import { useNotify } from '@momokado/common/notifications/use-notify';
-import React, { useCallback } from 'react';
+import React from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 
 /**
@@ -39,17 +38,7 @@ export function ChangePasswordController(_props: ChangePasswordControllerProps):
         [changePassword, accountId, navigate, notify],
     );
 
-    const { mutate: signOut } = useSignOutMutation();
-    const doSignOut = useCallback(() => {
-        signOut({});
-    }, [signOut]);
-
     if (isSignedOut) return <Navigate to="/" />;
 
-    return (
-        <ChangePasswordView
-            onSignOut={doSignOut}
-            onSubmit={doSubmit}
-        />
-    );
+    return <ChangePasswordView onSubmit={doSubmit} />;
 }

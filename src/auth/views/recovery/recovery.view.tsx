@@ -1,10 +1,8 @@
 import { SignUpRequest } from '@momokado/auth/api/sign-up/sign-up-request.dto';
-import { AppContainer } from '@momokado/common/components/app-container/app-container';
 import { Bar } from '@momokado/common/components/bar/bar';
 import { Form } from '@momokado/common/components/forms/form/form';
 import { SubmitButton } from '@momokado/common/components/forms/submit-button/submit-button';
 import { TextField } from '@momokado/common/components/forms/text-field/text-field';
-import { TopBar } from '@momokado/common/components/top-bar/top-bar';
 import { ArrowRightIcon, ChevronLeftIcon } from '@radix-ui/react-icons';
 import { Button } from '@radix-ui/themes';
 import { isEmail } from 'class-validator';
@@ -40,50 +38,47 @@ export function RecoveryView({ initialEmail = '', onSubmit }: RecoveryViewProps)
     );
 
     return (
-        <AppContainer>
-            <TopBar />
-            <Form
-                title="Password recovery"
-                initialValues={{
-                    email: initialEmail,
-                }}
-                validateOnMount
-                onSubmit={doSubmit}
-            >
-                {({ values }) => (
-                    <>
-                        <TextField
-                            name="email"
-                            title="Email"
-                            description="This is the email you used during sign up. We will send you a mail to make sure that this is your account."
-                            validate={validateEmail}
-                            type="text"
-                        />
-                        <Bar>
-                            <Bar.Start>
-                                <Button
-                                    variant="soft"
-                                    type="button"
-                                    asChild
+        <Form
+            title="Password recovery"
+            initialValues={{
+                email: initialEmail,
+            }}
+            validateOnMount
+            onSubmit={doSubmit}
+        >
+            {({ values }) => (
+                <>
+                    <TextField
+                        name="email"
+                        title="Email"
+                        description="This is the email you used during sign up. We will send you a mail to make sure that this is your account."
+                        validate={validateEmail}
+                        type="text"
+                    />
+                    <Bar>
+                        <Bar.Start>
+                            <Button
+                                variant="soft"
+                                type="button"
+                                asChild
+                            >
+                                <Link
+                                    to="/sign-in"
+                                    state={{ email: values.email }}
                                 >
-                                    <Link
-                                        to="/sign-in"
-                                        state={{ email: values.email }}
-                                    >
-                                        <ChevronLeftIcon /> Back to sign in
-                                    </Link>
-                                </Button>
-                            </Bar.Start>
-                            <Bar.End>
-                                <SubmitButton>
-                                    Continue <ArrowRightIcon />
-                                </SubmitButton>
-                            </Bar.End>
-                        </Bar>
-                    </>
-                )}
-            </Form>
-        </AppContainer>
+                                    <ChevronLeftIcon /> Back to sign in
+                                </Link>
+                            </Button>
+                        </Bar.Start>
+                        <Bar.End>
+                            <SubmitButton>
+                                Continue <ArrowRightIcon />
+                            </SubmitButton>
+                        </Bar.End>
+                    </Bar>
+                </>
+            )}
+        </Form>
     );
 }
 

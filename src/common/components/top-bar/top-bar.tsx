@@ -4,7 +4,7 @@ import { Logo } from '@momokado/common/components/logo/logo';
 import '@momokado/common/components/top-bar/top-bar.css';
 import { CaretDownIcon } from '@radix-ui/react-icons';
 import { Button, DropdownMenu, Flex } from '@radix-ui/themes';
-import { useCallback } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 
 /**
@@ -12,24 +12,14 @@ import { Link } from 'react-router-dom';
  */
 export interface TopBarProps {
     /**
-     * Should show the sign in button?
+     * Is signed in?
      */
-    withSignIn?: boolean;
+    signedIn?: boolean;
 
     /**
-     * Should show the sign out button?
+     * Is signed out?
      */
-    withSignUp?: boolean;
-
-    /**
-     * Should show the settings button?
-     */
-    withSettings?: boolean;
-
-    /**
-     * Should hide the logo?
-     */
-    withoutLogo?: boolean;
+    signedOut?: boolean;
 
     /**
      * On sign out event.
@@ -40,14 +30,8 @@ export interface TopBarProps {
 /**
  * The top bar of the application.
  */
-export function TopBar({
-    withSignIn = false,
-    withSignUp = false,
-    withSettings = false,
-    withoutLogo = false,
-    onSignOut,
-}: TopBarProps): React.ReactNode {
-    const doSignOut = useCallback(() => onSignOut?.(), [onSignOut]);
+export function TopBar({ signedIn = false, signedOut = false, onSignOut }: TopBarProps): React.ReactNode {
+    const doSignOut = React.useCallback(() => onSignOut?.(), [onSignOut]);
     return (
         <Bar
             direction={{
@@ -60,13 +44,13 @@ export function TopBar({
             }}
             my="9"
         >
-            {!withoutLogo && <Logo />}
+            <Logo />
             <Bar.End>
                 <Flex
                     direction="row"
                     gap="2"
                 >
-                    {withSignIn && (
+                    {signedOut && (
                         <Button
                             variant="soft"
                             asChild
@@ -74,12 +58,12 @@ export function TopBar({
                             <Link to="/sign-in">Sign In</Link>
                         </Button>
                     )}
-                    {withSignUp && (
+                    {signedOut && (
                         <Button asChild>
                             <Link to="/sign-up">Sign Up</Link>
                         </Button>
                     )}
-                    {withSettings && (
+                    {signedIn && (
                         <DropdownMenu.Root>
                             <DropdownMenu.Trigger>
                                 <Button

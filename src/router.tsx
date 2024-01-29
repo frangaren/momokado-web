@@ -8,54 +8,61 @@ import { SignInController } from '@momokado/auth/views/sign-in/sign-in.controlle
 import { SignUpController } from '@momokado/auth/views/sign-up/sign-up.controller';
 import { VerificationController } from '@momokado/auth/views/verification-complete/verification.controller';
 import { VerificationSentController } from '@momokado/auth/views/verification-sent/verification-sent.controller';
-import { HomeController } from '@momokado/common/views/home/home.controller';
+import { DefaultAppSkeletonController } from '@momokado/common/views/default-app-skeleton/default-app-skeleton.controller';
 import { NotFoundController } from '@momokado/common/views/not-found/not-found.controller';
+import { SearchController } from '@momokado/dictionary/views/search/search.controller';
 import { createBrowserRouter } from 'react-router-dom';
 
 export const router = createBrowserRouter([
     {
         path: '/',
-        element: <HomeController />,
+        element: <DefaultAppSkeletonController />,
         errorElement: <NotFoundController />,
-    },
-    {
-        path: '/sign-up',
-        element: <SignUpController />,
-    },
-    {
-        path: '/verify',
-        element: <VerificationSentController />,
-    },
-    {
-        path: '/verify/1',
-        element: <VerificationController />,
-    },
-    {
-        path: '/sign-in',
-        element: <SignInController />,
-    },
-    {
-        path: '/recovery',
-        element: <RecoveryController />,
-    },
-    {
-        path: '/recovery/1',
-        element: <RecoveryConfirmationSentController />,
-    },
-    {
-        path: '/recovery/2',
-        element: <RecoveryChangePasswordController />,
-    },
-    {
-        path: '/recovery/3',
-        element: <RecoveryCompleteController />,
-    },
-    {
-        path: '/change-email',
-        element: <ChangeEmailController />,
-    },
-    {
-        path: '/change-password',
-        element: <ChangePasswordController />,
+        children: [
+            {
+                path: '/',
+                element: <SearchController />,
+            },
+            {
+                path: '/sign-up',
+                element: <SignUpController />,
+            },
+            {
+                path: '/verify',
+                element: <VerificationSentController />,
+            },
+            {
+                path: '/verify/1',
+                element: <VerificationController />,
+            },
+            {
+                path: '/sign-in',
+                element: <SignInController />,
+            },
+            {
+                path: '/recovery',
+                element: <RecoveryController />,
+            },
+            {
+                path: '/recovery/1',
+                element: <RecoveryConfirmationSentController />,
+            },
+            {
+                path: '/recovery/2',
+                element: <RecoveryChangePasswordController />,
+            },
+            {
+                path: '/recovery/3',
+                element: <RecoveryCompleteController />,
+            },
+            {
+                path: '/change-email',
+                element: <ChangeEmailController />,
+            },
+            {
+                path: '/change-password',
+                element: <ChangePasswordController />,
+            },
+        ],
     },
 ]);

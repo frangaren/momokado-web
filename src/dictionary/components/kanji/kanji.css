@@ -1,0 +1,14 @@
+.kanji-meaning-list {
+    list-style: none;
+    counter-reset: kanji-meaning-list__counter;
+}
+
+.kanji-meaning-list__item {
+    counter-increment: kanji-meaning-list__counter;
+}
+
+.kanji-meaning-list__item::before {
+    content: counter(kanji-meaning-list__counter) '. ';
+    color: var(--accent-a11);
+    font-weight: var(--font-weight-bold);
+}

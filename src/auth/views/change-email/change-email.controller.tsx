@@ -1,10 +1,9 @@
 import { useChangeEmailMutation } from '@momokado/auth/api/change-email/change-email.mutation';
 import { useRetrieveAccountQuery } from '@momokado/auth/api/retrieve-account/retrieve-account.query';
-import { useSignOutMutation } from '@momokado/auth/api/sign-out/sign-out.mutation';
 import { useAuth } from '@momokado/auth/hooks/use-auth/use-auth';
 import { ChangeEmailView } from '@momokado/auth/views/change-email/change-email.view';
 import { useNotify } from '@momokado/common/notifications/use-notify';
-import React, { useCallback } from 'react';
+import React from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 
 /**
@@ -41,17 +40,11 @@ export function ChangeEmailController(_props: ChangeEmailControllerProps): React
         [changeEmail, accountId, navigate, notify],
     );
 
-    const { mutate: signOut } = useSignOutMutation();
-    const doSignOut = useCallback(() => {
-        signOut({});
-    }, [signOut]);
-
     if (isSignedOut) return <Navigate to="/" />;
     if (isFetched) {
         return (
             <ChangeEmailView
                 initialEmail={account?.email}
-                onSignOut={doSignOut}
                 onSubmit={doSubmit}
             />
         );

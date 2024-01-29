@@ -1,10 +1,8 @@
 import { SignInRequest } from '@momokado/auth/api/sign-in/sign-in-request.dto';
-import { AppContainer } from '@momokado/common/components/app-container/app-container';
 import { Bar } from '@momokado/common/components/bar/bar';
 import { Form } from '@momokado/common/components/forms/form/form';
 import { SubmitButton } from '@momokado/common/components/forms/submit-button/submit-button';
 import { TextField } from '@momokado/common/components/forms/text-field/text-field';
-import { TopBar } from '@momokado/common/components/top-bar/top-bar';
 import { EnterIcon, HomeIcon } from '@radix-ui/react-icons';
 import { Button, Link, Text } from '@radix-ui/themes';
 import { isEmail } from 'class-validator';
@@ -40,65 +38,62 @@ export function SignInView({ onSubmit, initialEmail = '' }: SignInViewProps): Re
     );
 
     return (
-        <AppContainer>
-            <TopBar />
-            <Form
-                title="Sign in"
-                initialValues={{
-                    email: initialEmail,
-                    password: '',
-                }}
-                validateOnMount
-                onSubmit={doSubmit}
-            >
-                {({ values }) => (
-                    <>
-                        <TextField
-                            name="email"
-                            title="Email"
-                            validate={validateEmail}
-                            type="text"
-                        />
-                        <TextField
-                            name="password"
-                            title="Password"
-                            type="password"
-                        />
-                        <Text>
-                            Did you forget your password?{' '}
-                            <Link asChild>
-                                <RouterLink
-                                    to="/recovery"
-                                    state={{ email: values.email }}
-                                >
-                                    Recover it here
+        <Form
+            title="Sign in"
+            initialValues={{
+                email: initialEmail,
+                password: '',
+            }}
+            validateOnMount
+            onSubmit={doSubmit}
+        >
+            {({ values }) => (
+                <>
+                    <TextField
+                        name="email"
+                        title="Email"
+                        validate={validateEmail}
+                        type="text"
+                    />
+                    <TextField
+                        name="password"
+                        title="Password"
+                        type="password"
+                    />
+                    <Text>
+                        Did you forget your password?{' '}
+                        <Link asChild>
+                            <RouterLink
+                                to="/recovery"
+                                state={{ email: values.email }}
+                            >
+                                Recover it here
+                            </RouterLink>
+                        </Link>
+                        .
+                    </Text>
+                    <Bar>
+                        <Bar.Start>
+                            <Button
+                                variant="soft"
+                                type="button"
+                                asChild
+                            >
+                                <RouterLink to="/">
+                                    <HomeIcon /> Back to home
                                 </RouterLink>
-                            </Link>
-                            .
-                        </Text>
-                        <Bar>
-                            <Bar.Start>
-                                <Button
-                                    variant="soft"
-                                    type="button"
-                                    asChild
-                                >
-                                    <RouterLink to="/">
-                                        <HomeIcon /> Back to home
-                                    </RouterLink>
-                                </Button>
-                            </Bar.Start>
-                            <Bar.End>
-                                <SubmitButton>
-                                    <EnterIcon />
-                                    Sign in
-                                </SubmitButton>
-                            </Bar.End>
-                        </Bar>
-                    </>
-                )}
-            </Form>
-        </AppContainer>
+                            </Button>
+                        </Bar.Start>
+                        <Bar.End>
+                            <SubmitButton>
+                                <EnterIcon />
+                                Sign in
+                            </SubmitButton>
+                        </Bar.End>
+                    </Bar>
+                </>
+            )}
+        </Form>
     );
 }
 

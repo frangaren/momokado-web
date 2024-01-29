@@ -15,10 +15,18 @@ export const Default: Story = {
     args: {},
 };
 
-export const WithSignInAndSignUp: Story = {
-    name: 'With sign in and sign up',
+export const SignedOut: Story = {
+    name: 'Signed out',
     args: {
-        withSignIn: true,
-        withSignUp: true,
+        signedIn: false,
+        signedOut: true,
+    },
+};
+
+export const SignedIn: Story = {
+    name: 'Signed in',
+    args: {
+        signedIn: true,
+        signedOut: false,
     },
 };
