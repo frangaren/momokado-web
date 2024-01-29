@@ -22,7 +22,7 @@ export function SignUpController(_props: SignUpControllerProps): React.ReactNode
         request => {
             signUp(request, {
                 onSuccess: (response: SignUpResponse, request: SignUpRequest) => {
-                    navigate(`/sign-up/1`, { state: { id: response.id, email: request.email }, replace: true });
+                    navigate(`/verify`, { state: { id: response.id, email: request.email }, replace: true });
                 },
             });
         },

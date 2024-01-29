@@ -35,7 +35,7 @@ export function useSignInMutation(
                 )
                 .then(response => response.data),
         ...options,
-        onSettled: () => refreshAuth(),
+        onSuccess: () => refreshAuth(),
     });
     return mutation;
 }

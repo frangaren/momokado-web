@@ -1,13 +1,13 @@
-import { SignUpVerificationSentView } from '@momokado/auth/views/sign-up-verification-sent/sign-up-verification-sent.view';
+import { VerificationSentView } from '@momokado/auth/views/verification-sent/verification-sent.view';
 import { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-    title: 'Auth/Sign up verification sent',
-    component: SignUpVerificationSentView,
+    title: 'Auth/Verification sent',
+    component: VerificationSentView,
     parameters: {},
     tags: ['autodocs'],
     argTypes: {},
-} satisfies Meta<typeof SignUpVerificationSentView>;
+} satisfies Meta<typeof VerificationSentView>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

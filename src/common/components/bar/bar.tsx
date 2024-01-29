@@ -23,7 +23,6 @@ export function Bar({ direction = 'row', gap, align = 'center', children, ...pro
             direction={direction}
             gap={gap}
             align="stretch"
-            style={{ overflow: 'auto' }}
             {...props}
         >
             <Flex

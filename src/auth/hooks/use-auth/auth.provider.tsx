@@ -5,6 +5,11 @@ import axios, { AxiosError } from 'axios';
 import React from 'react';
 
 /**
+ * The auth refresh interval.
+ */
+const AUTH_REFRESH_INTERVAL = 60 * 1000;
+
+/**
  * The props for the auth provider.
  */
 interface AuthProviderProps {
@@ -31,12 +36,12 @@ export function AuthProvider({ children }: AuthProviderProps): React.ReactNode {
     const doRefresh = React.useCallback(async () => {
         try {
             const response = await refresh();
+            setAccountId(response.accountId);
             setIsSignedIn(true);
             setIsSignedOut(false);
-            setAccountId(response.accountId);
         } catch {
-            setIsSignedIn(false);
             setIsSignedOut(true);
+            setIsSignedIn(false);
             setAccountId(undefined);
         } finally {
             setIsLoading(false);
@@ -54,8 +59,12 @@ export function AuthProvider({ children }: AuthProviderProps): React.ReactNode {
             }
             throw error;
         });
+        const refreshInterval = window.setInterval(() => {
+            void doRefresh();
+        }, AUTH_REFRESH_INTERVAL);
         () => {
             axios.interceptors.response.eject(interceptorId);
+            window.clearInterval(refreshInterval);
         };
     }, [doRefresh]);
 

@@ -1,0 +1,15 @@
+.top-bar__settings-button {
+    background-color: unset !important;
+    border: none !important;
+    outline: none !important;
+}
+
+.top-bar__settings-button .top-bar__settings-avatar {
+    transition: transform 0.5s cubic-bezier(0.5, -1, 0.5, 2);
+}
+
+.top-bar__settings-button:hover .top-bar__settings-avatar,
+.top-bar__settings-button:where([data-state='open']) .top-bar__settings-avatar {
+    transform-origin: center;
+    transform: scale(1.1);
+}

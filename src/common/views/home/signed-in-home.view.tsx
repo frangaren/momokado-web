@@ -22,8 +22,8 @@ export function SignedInHomeView({ onSignOut }: SignedInHomeViewProps): React.Re
     return (
         <AppContainer>
             <TopBar
-                withSignOut
                 onSignOut={onSignOut}
+                withSettings
             />
             <Flex
                 direction="column"

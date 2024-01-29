@@ -5,7 +5,7 @@ import { Form } from '@momokado/common/components/forms/form/form';
 import { SubmitButton } from '@momokado/common/components/forms/submit-button/submit-button';
 import { TextField } from '@momokado/common/components/forms/text-field/text-field';
 import { TopBar } from '@momokado/common/components/top-bar/top-bar';
-import { HomeIcon, LockOpen2Icon } from '@radix-ui/react-icons';
+import { EnterIcon, HomeIcon } from '@radix-ui/react-icons';
 import { Button, Link, Text } from '@radix-ui/themes';
 import { isEmail } from 'class-validator';
 import React from 'react';
@@ -21,11 +21,6 @@ export interface SignInViewProps {
     onSubmit?: (data: SignInRequest) => void | Promise<void>;
 
     /**
-     * Has there been some error during sign in?
-     */
-    isError?: boolean;
-
-    /**
      * The initial email.
      */
     initialEmail?: string;
@@ -34,7 +29,7 @@ export interface SignInViewProps {
 /**
  * The sign in view.
  */
-export function SignInView({ onSubmit, isError, initialEmail = '' }: SignInViewProps): React.ReactNode {
+export function SignInView({ onSubmit, initialEmail = '' }: SignInViewProps): React.ReactNode {
     const doSubmit = React.useCallback(
         value =>
             onSubmit?.({
@@ -81,14 +76,6 @@ export function SignInView({ onSubmit, isError, initialEmail = '' }: SignInViewP
                             </Link>
                             .
                         </Text>
-                        {isError && (
-                            <Text
-                                size="1"
-                                color="red"
-                            >
-                                The email or password provided is incorrect.
-                            </Text>
-                        )}
                         <Bar>
                             <Bar.Start>
                                 <Button
@@ -103,7 +90,7 @@ export function SignInView({ onSubmit, isError, initialEmail = '' }: SignInViewP
                             </Bar.Start>
                             <Bar.End>
                                 <SubmitButton>
-                                    <LockOpen2Icon />
+                                    <EnterIcon />
                                     Sign in
                                 </SubmitButton>
                             </Bar.End>

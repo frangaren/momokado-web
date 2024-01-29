@@ -1,6 +1,9 @@
+import avatar from '@momokado/assets/avatar.svg';
 import { Bar } from '@momokado/common/components/bar/bar';
 import { Logo } from '@momokado/common/components/logo/logo';
-import { Button, Flex } from '@radix-ui/themes';
+import '@momokado/common/components/top-bar/top-bar.css';
+import { CaretDownIcon } from '@radix-ui/react-icons';
+import { Button, DropdownMenu, Flex } from '@radix-ui/themes';
 import { useCallback } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -19,9 +22,9 @@ export interface TopBarProps {
     withSignUp?: boolean;
 
     /**
-     * Should show the sign out button?
+     * Should show the settings button?
      */
-    withSignOut?: boolean;
+    withSettings?: boolean;
 
     /**
      * Should hide the logo?
@@ -39,8 +42,8 @@ export interface TopBarProps {
  */
 export function TopBar({
     withSignIn = false,
-    withSignOut = false,
     withSignUp = false,
+    withSettings = false,
     withoutLogo = false,
     onSignOut,
 }: TopBarProps): React.ReactNode {
@@ -76,13 +79,33 @@ export function TopBar({
                             <Link to="/sign-up">Sign Up</Link>
                         </Button>
                     )}
-                    {withSignOut && (
-                        <Button
-                            variant="soft"
-                            onClick={doSignOut}
-                        >
-                            Sign Out
-                        </Button>
+                    {withSettings && (
+                        <DropdownMenu.Root>
+                            <DropdownMenu.Trigger>
+                                <Button
+                                    className="top-bar__settings-button"
+                                    variant="ghost"
+                                >
+                                    <img
+                                        src={avatar}
+                                        alt="profile avatar"
+                                        className="top-bar__settings-avatar"
+                                    />
+                                    <CaretDownIcon />
+                                </Button>
+                            </DropdownMenu.Trigger>
+                            <DropdownMenu.Content>
+                                <DropdownMenu.Item asChild>
+                                    <Link to="/change-email">Change email</Link>
+                                </DropdownMenu.Item>
+                                <DropdownMenu.Item asChild>
+                                    <Link to="/change-password">Change password</Link>
+                                </DropdownMenu.Item>
+                                <DropdownMenu.Separator />
+                                <DropdownMenu.Item onClick={doSignOut}>Sign out</DropdownMenu.Item>
+                            </DropdownMenu.Content>
+                            <DropdownMenu.Separator />
+                        </DropdownMenu.Root>
                     )}
                 </Flex>
             </Bar.End>

@@ -6,16 +6,19 @@ import { Button, Flex, Heading, HoverCard, Text } from '@radix-ui/themes';
 import React from 'react';
 
 /**
- * Props for the sign up verification sent view.
+ * Props for the verification sent view.
  */
-export interface SignUpVerificationSentViewProps {
+export interface VerificationSentViewProps {
     /**
      * The email of the account.
      */
     email: string;
 }
 
-export function SignUpVerificationSentView({ email }: SignUpVerificationSentViewProps): React.ReactNode {
+/**
+ * The verification sent view.
+ */
+export function VerificationSentView({ email }: VerificationSentViewProps): React.ReactNode {
     return (
         <AppContainer>
             <TopBar />
@@ -27,7 +30,7 @@ export function SignUpVerificationSentView({ email }: SignUpVerificationSentView
                 <Text style={{ textAlign: 'justify' }}>
                     We have sent you a verification email to the account you provided in the step before,{' '}
                     <Text color="ruby">{email}</Text>. Please, check your inbox and follow the instructions in the mail
-                    to continue the sign up process. Remember to check the spam box just in case!
+                    to continue. Remember to check the spam box just in case!
                 </Text>
                 <Bar direction="row">
                     <Bar.End>
@@ -43,8 +46,7 @@ export function SignUpVerificationSentView({ email }: SignUpVerificationSentView
                                         size="2"
                                         style={{ maxWidth: 300 }}
                                     >
-                                        Follow the instructions in the mail we have sent you to continue the sign up
-                                        proccess.
+                                        Follow the instructions in the mail we have sent you to continue.
                                     </Text>
                                 </Flex>
                             </HoverCard.Content>
