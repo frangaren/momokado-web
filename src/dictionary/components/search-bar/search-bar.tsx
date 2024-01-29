@@ -1,6 +1,6 @@
 import { MagnifyingGlassIcon } from '@radix-ui/react-icons';
 import { Button, Flex, TextField } from '@radix-ui/themes';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 /**
@@ -24,6 +24,11 @@ export interface SearchBarProps {
 export function SearchBar({ initialQuery = '', primary = false }: SearchBarProps): React.ReactNode {
     const navigate = useNavigate();
     const [query, setQuery] = React.useState(initialQuery);
+
+    useEffect(() => {
+        setQuery(initialQuery);
+    }, [initialQuery]);
+
     return (
         <Flex
             direction="row"

@@ -1,4 +1,5 @@
 import { useRecoverMutation } from '@momokado/auth/api/recover/recover.mutation';
+import { useAssertSignedOut } from '@momokado/auth/hooks/use-assert-signed-out/use-assert-signed-out';
 import { RecoveryChangePasswordFailureView } from '@momokado/auth/views/recovery-change-password/recovery-change-password-failure.view';
 import { RecoveryChangePasswordView } from '@momokado/auth/views/recovery-change-password/recovery-change-password.view';
 import React from 'react';
@@ -13,6 +14,8 @@ export interface RecoveryChangePasswordControllerProps {}
  * The recovery change password controller.
  */
 export function RecoveryChangePasswordController(_props: RecoveryChangePasswordControllerProps): React.ReactNode {
+    useAssertSignedOut();
+
     const { search } = useLocation();
     const { recoveryToken, email } = React.useMemo(() => {
         const params = new URLSearchParams(search);
