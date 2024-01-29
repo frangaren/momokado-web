@@ -1,3 +1,4 @@
+import '@momokado/index.css';
 import { Theme } from '@radix-ui/themes';
 import '@radix-ui/themes/styles.css';
 import type { Preview } from '@storybook/react';

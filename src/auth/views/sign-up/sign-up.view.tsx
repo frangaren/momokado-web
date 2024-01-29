@@ -1,10 +1,8 @@
 import { SignUpRequest } from '@momokado/auth/api/sign-up/sign-up-request.dto';
-import { AppContainer } from '@momokado/common/components/app-container/app-container';
 import { Bar } from '@momokado/common/components/bar/bar';
 import { Form } from '@momokado/common/components/forms/form/form';
 import { SubmitButton } from '@momokado/common/components/forms/submit-button/submit-button';
 import { TextField } from '@momokado/common/components/forms/text-field/text-field';
-import { TopBar } from '@momokado/common/components/top-bar/top-bar';
 import { ArrowRightIcon, HomeIcon } from '@radix-ui/react-icons';
 import { Button } from '@radix-ui/themes';
 import { isEmail, isStrongPassword } from 'class-validator';
@@ -35,63 +33,60 @@ export function SignUpView({ onSubmit }: SignUpViewProps): React.ReactNode {
     );
 
     return (
-        <AppContainer>
-            <TopBar />
-            <Form
-                title="Sign up"
-                initialValues={{
-                    email: '',
-                    password: '',
-                    repeatPassword: '',
-                }}
-                validateOnMount
-                onSubmit={doSubmit}
-            >
-                {({ values }) => (
-                    <>
-                        <TextField
-                            name="email"
-                            title="Email"
-                            description="This is the email you will use to log into your account. We will only contact you for important purposes such as recovering your password."
-                            validate={validateEmail}
-                            type="text"
-                        />
-                        <TextField
-                            name="password"
-                            title="Password"
-                            description="Choose a strong password with at least 8 characters. Combine lowercase letters, uppercase letters, numbers and symbols. The safety of your account depends on it!"
-                            validate={validatePassword}
-                            type="password"
-                        />
-                        <TextField
-                            name="repeatPassword"
-                            title="Repeat the password"
-                            description="This is just to be sure that your password is what you expect."
-                            validate={repeatPassword => validateRepeatPassword(repeatPassword, values.password)}
-                            type="password"
-                        />
-                        <Bar>
-                            <Bar.Start>
-                                <Button
-                                    variant="soft"
-                                    type="button"
-                                    asChild
-                                >
-                                    <Link to="/">
-                                        <HomeIcon /> Back to home
-                                    </Link>
-                                </Button>
-                            </Bar.Start>
-                            <Bar.End>
-                                <SubmitButton>
-                                    Continue <ArrowRightIcon />
-                                </SubmitButton>
-                            </Bar.End>
-                        </Bar>
-                    </>
-                )}
-            </Form>
-        </AppContainer>
+        <Form
+            title="Sign up"
+            initialValues={{
+                email: '',
+                password: '',
+                repeatPassword: '',
+            }}
+            validateOnMount
+            onSubmit={doSubmit}
+        >
+            {({ values }) => (
+                <>
+                    <TextField
+                        name="email"
+                        title="Email"
+                        description="This is the email you will use to log into your account. We will only contact you for important purposes such as recovering your password."
+                        validate={validateEmail}
+                        type="text"
+                    />
+                    <TextField
+                        name="password"
+                        title="Password"
+                        description="Choose a strong password with at least 8 characters. Combine lowercase letters, uppercase letters, numbers and symbols. The safety of your account depends on it!"
+                        validate={validatePassword}
+                        type="password"
+                    />
+                    <TextField
+                        name="repeatPassword"
+                        title="Repeat the password"
+                        description="This is just to be sure that your password is what you expect."
+                        validate={repeatPassword => validateRepeatPassword(repeatPassword, values.password)}
+                        type="password"
+                    />
+                    <Bar>
+                        <Bar.Start>
+                            <Button
+                                variant="soft"
+                                type="button"
+                                asChild
+                            >
+                                <Link to="/">
+                                    <HomeIcon /> Back to home
+                                </Link>
+                            </Button>
+                        </Bar.Start>
+                        <Bar.End>
+                            <SubmitButton>
+                                Continue <ArrowRightIcon />
+                            </SubmitButton>
+                        </Bar.End>
+                    </Bar>
+                </>
+            )}
+        </Form>
     );
 }
 

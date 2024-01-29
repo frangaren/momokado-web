@@ -1,0 +1,14 @@
+.word-meaning-list {
+    list-style: none;
+    counter-reset: word-meaning-list__counter;
+}
+
+.word-meaning-list__item {
+    counter-increment: word-meaning-list__counter;
+}
+
+.word-meaning-list__item::before {
+    content: counter(word-meaning-list__counter) '. ';
+    color: var(--accent-a11);
+    font-weight: var(--font-weight-bold);
+}

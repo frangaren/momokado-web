@@ -53,6 +53,7 @@ export function Notification({ visible = false, type = 'info', text = '' }: Noti
             position="fixed"
             bottom="0"
             style={{
+                height: 'fit-content',
                 width: 'var(--container-1)',
                 left: 'calc(50% - var(--container-1) / 2)',
                 top: 'var(--space-5)',
