@@ -1,6 +1,5 @@
 import { AppContainer } from '@momokado/common/components/app-container/app-container';
 import { TopBar } from '@momokado/common/components/top-bar/top-bar';
-import { useNotify } from '@momokado/common/notifications/use-notify';
 import { MagnifyingGlassIcon } from '@radix-ui/react-icons';
 import { Button, Flex, TextField } from '@radix-ui/themes';
 import React from 'react';
@@ -20,7 +19,6 @@ export interface SignedInHomeViewProps {
  * @param props The props.
  */
 export function SignedInHomeView({ onSignOut }: SignedInHomeViewProps): React.ReactNode {
-    const notify = useNotify();
     return (
         <AppContainer>
             <TopBar
