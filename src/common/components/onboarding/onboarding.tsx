@@ -54,7 +54,7 @@ export function Onboarding({ signedIn = false, signedOut = false }: OnboardingPr
                         style={{ wordBreak: 'keep-all' }}
                         asChild
                     >
-                        <RouterLink to="/search?q=peach">peach</RouterLink>
+                        <RouterLink to="/?q=peach">peach</RouterLink>
                     </Link>
                     ,{' '}
                     <Link
@@ -62,14 +62,14 @@ export function Onboarding({ signedIn = false, signedOut = false }: OnboardingPr
                         style={{ wordBreak: 'keep-all' }}
                         asChild
                     >
-                        <RouterLink to="/search?q=%E3%82%82%E3%82%82">もも</RouterLink>
+                        <RouterLink to="/?q=%E3%82%82%E3%82%82">もも</RouterLink>
                     </Link>{' '}
                     or{' '}
                     <Link
                         color="ruby"
                         asChild
                     >
-                        <RouterLink to="/search?q=%E6%A1%83">桃</RouterLink>
+                        <RouterLink to="/?q=%E6%A1%83">桃</RouterLink>
                     </Link>
                     .
                 </Text>
