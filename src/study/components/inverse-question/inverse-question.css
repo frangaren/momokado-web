@@ -1,0 +1,30 @@
+.inverse-question__question {
+    border: 1px solid var(--gray-5);
+    border-radius: max(var(--radius-4), var(--radius-full));
+    background-color: var(--color-background);
+    transition:
+        background-color 0.5s ease-in-out,
+        border-color 0.5s ease-in-out;
+}
+
+.inverse-question__option__letter {
+    transition: color 0.5s ease-in-out;
+}
+
+.inverse-question.inverse-question--answered .inverse-question__option {
+    border-color: var(--red-6);
+}
+
+.inverse-question.inverse-question--answered .inverse-question__option.inverse-question__option--solution {
+    border-color: var(--green-6);
+}
+
+.inverse-question.inverse-question--answered .inverse-question__option__letter {
+    color: var(--red-10);
+}
+
+.inverse-question.inverse-question--answered
+    .inverse-question__option.inverse-question__option--solution
+    .inverse-question__option__letter {
+    color: var(--green-10);
+}

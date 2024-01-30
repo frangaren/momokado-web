@@ -10,17 +10,22 @@ export interface SubmitButtonProps {
      * The children of the button.
      */
     children?: React.ReactNode | undefined;
+
+    /**
+     * Should force the form to be dirty?
+     */
+    forceDirty?: boolean;
 }
 
 /**
  * A submit button.
  */
-export function SubmitButton({ children = 'Submit' }: SubmitButtonProps): React.ReactNode {
+export function SubmitButton({ children = 'Submit', forceDirty = false }: SubmitButtonProps): React.ReactNode {
     const { isValid, dirty } = useFormikContext();
     return (
         <Button
             type="submit"
-            disabled={!isValid || !dirty}
+            disabled={!isValid || (forceDirty && !dirty)}
         >
             {children}
         </Button>

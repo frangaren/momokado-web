@@ -15,6 +15,11 @@ export interface WordProps {
     value: WordModel;
 
     /**
+     * Should hide the word?
+     */
+    hiddenWord?: boolean;
+
+    /**
      * Save button factory.
      */
     saveFactory?: (card: Card) => React.ReactNode;
@@ -23,7 +28,7 @@ export interface WordProps {
 /**
  * A word
  */
-export function Word({ value, saveFactory }: WordProps): React.ReactNode {
+export function Word({ value, saveFactory, hiddenWord = false }: WordProps): React.ReactNode {
     const saveButton = React.useMemo(
         () => saveFactory?.({ type: CardType.WORD, content: value }),
         [value, saveFactory],
@@ -33,22 +38,24 @@ export function Word({ value, saveFactory }: WordProps): React.ReactNode {
             direction="column"
             gap="2"
         >
-            <Flex
-                direction="row"
-                align="baseline"
-                gap="3"
-            >
-                <Heading
-                    size="7"
-                    weight="light"
+            {!hiddenWord && (
+                <Flex
+                    direction="row"
+                    align="baseline"
+                    gap="3"
                 >
-                    <ruby>
-                        {value.word}
-                        <rt>{value.reading}</rt>
-                    </ruby>
-                </Heading>
-                {saveButton}
-            </Flex>
+                    <Heading
+                        size="7"
+                        weight="light"
+                    >
+                        <ruby>
+                            {value.word}
+                            <rt>{value.reading}</rt>
+                        </ruby>
+                    </Heading>
+                    {saveButton}
+                </Flex>
+            )}
             <Flex
                 direction="column"
                 m="0"

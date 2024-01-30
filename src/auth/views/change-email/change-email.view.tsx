@@ -64,7 +64,7 @@ export function ChangeEmailView({ initialEmail = '', onSubmit }: ChangeEmailView
                     </Button>
                 </Bar.Start>
                 <Bar.End>
-                    <SubmitButton>
+                    <SubmitButton forceDirty>
                         Continue <ArrowRightIcon />
                     </SubmitButton>
                 </Bar.End>

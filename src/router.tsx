@@ -14,6 +14,7 @@ import { SearchController } from '@momokado/dictionary/views/search/search.contr
 import { DeckDetailController } from '@momokado/library/views/deck-detail/deck-detail.controller';
 import { MyDecksController } from '@momokado/library/views/my-decks/my-decks.controller';
 import { SelectDecksController } from '@momokado/library/views/select-decks/select-decks.controller';
+import { StudyController } from '@momokado/study/views/study.controller';
 import { createBrowserRouter } from 'react-router-dom';
 
 export const router = createBrowserRouter([
@@ -73,6 +74,10 @@ export const router = createBrowserRouter([
             {
                 path: '/deck/:id',
                 element: <DeckDetailController />,
+            },
+            {
+                path: '/deck/:id/study',
+                element: <StudyController />,
             },
         ],
     },
