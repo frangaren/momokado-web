@@ -64,7 +64,11 @@ export function SelectDecksView({
     }, [value]);
 
     return (
-        <Popover.Root>
+        <Popover.Root
+            onOpenChange={() => {
+                setNewDeckName('');
+            }}
+        >
             <Popover.Trigger>
                 <Button
                     variant="soft"

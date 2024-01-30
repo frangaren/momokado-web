@@ -37,7 +37,7 @@ export function MyDecksView({ value, onCreated }: MyDecksViewProps): React.React
                     />
                 ))}
 
-                <AddDeckDeck onCreated={onCreated} />
+                <AddDeckDeck onCreate={onCreated} />
             </Grid>
         </Flex>
     );

@@ -9,29 +9,33 @@ export interface AddDeckDeckProps {
     /**
      * Event raised on created.
      */
-    onCreated?: (name: string) => void;
+    onCreate?: (name: string) => void;
 }
 
 /**
  * The add deck deck.
  */
 export const AddDeckDeck = React.forwardRef(function (
-    { onCreated }: AddDeckDeckProps,
+    { onCreate }: AddDeckDeckProps,
     ref: ForwardedRef<HTMLDivElement>,
 ): React.ReactNode {
     const [newDeckName, setNewDeckName] = React.useState('');
 
     const doCreateDeck = React.useCallback(
         event => {
-            onCreated?.(newDeckName);
+            onCreate?.(newDeckName);
             setNewDeckName('');
             event.preventDefault();
         },
-        [onCreated, newDeckName],
+        [onCreate, newDeckName],
     );
 
     return (
-        <Popover.Root>
+        <Popover.Root
+            onOpenChange={() => {
+                setNewDeckName('');
+            }}
+        >
             <Popover.Trigger>
                 <Box
                     ref={ref}
