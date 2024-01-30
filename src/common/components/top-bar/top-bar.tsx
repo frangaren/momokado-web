@@ -49,6 +49,7 @@ export function TopBar({ signedIn = false, signedOut = false, onSignOut }: TopBa
                 <Flex
                     direction="row"
                     gap="2"
+                    align="center"
                 >
                     {signedOut && (
                         <Button
@@ -61,6 +62,14 @@ export function TopBar({ signedIn = false, signedOut = false, onSignOut }: TopBa
                     {signedOut && (
                         <Button asChild>
                             <Link to="/sign-up">Sign Up</Link>
+                        </Button>
+                    )}
+                    {signedIn && (
+                        <Button
+                            variant="soft"
+                            asChild
+                        >
+                            <Link to="/my-decks">My decks</Link>
                         </Button>
                     )}
                     {signedIn && (

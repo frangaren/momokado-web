@@ -2,18 +2,24 @@ import { useAuth } from '@momokado/auth/hooks/use-auth/use-auth';
 import { useSearchQuery } from '@momokado/dictionary/api/search/search.query';
 import { SearchMode } from '@momokado/dictionary/models/search-mode';
 import { SearchView } from '@momokado/dictionary/views/search/search.view';
+import { Card } from '@momokado/library/models/card';
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 
 /**
  * The parameters for the search controller.
  */
-export interface SearchControllerProps {}
+export interface SearchControllerProps {
+    /**
+     * Save button factory.
+     */
+    saveFactory?: (card: Card) => React.ReactNode;
+}
 
 /**
  * The search view.
  */
-export function SearchController(_props: SearchControllerProps): React.ReactNode {
+export function SearchController({ saveFactory }: SearchControllerProps): React.ReactNode {
     const { isSignedIn, isSignedOut } = useAuth();
 
     const { search: queryParams } = useLocation();
@@ -32,6 +38,7 @@ export function SearchController(_props: SearchControllerProps): React.ReactNode
             results={searchResults}
             signedIn={isSignedIn}
             signedOut={isSignedOut}
+            saveFactory={saveFactory}
         />
     );
 }
