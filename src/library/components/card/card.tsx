@@ -1,3 +1,4 @@
+import '@momokado/library/components/card/card.css';
 import { Card as CardModel } from '@momokado/library/models/card';
 import { CardType } from '@momokado/library/models/card-type';
 import { AspectRatio, Box, Flex, Heading } from '@radix-ui/themes';
@@ -28,8 +29,9 @@ export function Card({ value }: CardProps): React.ReactNode {
             style={{
                 border: '1px solid var(--gray-5)',
                 borderRadius: 'max(var(--radius-4), var(--radius-full))',
-                boxShadow: '1px 1px 5px 4px rgba(0, 0, 0, 0.05)',
+                backgroundColor: 'var(--color-background)',
             }}
+            className="card"
         >
             <AspectRatio
                 style={{

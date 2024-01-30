@@ -1,12 +1,13 @@
 import { Bar } from '@momokado/common/components/bar/bar';
+import { Kanji } from '@momokado/dictionary/components/kanji/kanji';
+import { Word } from '@momokado/dictionary/components/word/word';
 import { AddCardCard } from '@momokado/library/components/add-card-card/add-card-card';
 import { Card } from '@momokado/library/components/card/card';
 import { CardType } from '@momokado/library/models/card-type';
 import { Deck } from '@momokado/library/models/deck';
 import { CheckIcon, Pencil1Icon, TrashIcon } from '@radix-ui/react-icons';
-import { Button, Flex, Grid, Heading, Popover, TextFieldInput } from '@radix-ui/themes';
+import { Button, Dialog, Flex, Grid, Heading, Popover, TextFieldInput } from '@radix-ui/themes';
 import React from 'react';
-import { Link as RouterLink } from 'react-router-dom';
 
 /**
  * The deck detail props.
@@ -102,22 +103,19 @@ export function DeckDetailView({ value, onRename, onDelete }: DeckDetailViewProp
                 gap="5"
             >
                 {value.cards.map(card => {
-                    let title;
-                    switch (card.type) {
-                        case CardType.KANJI:
-                            title = card.content.kanji;
-                            break;
-                        case CardType.WORD:
-                            title = card.content.word;
-                            break;
-                    }
                     return (
-                        <RouterLink to={`/?q=${encodeURIComponent(title)}`}>
-                            <Card
-                                key={card.type + card.content.id}
-                                value={card}
-                            />
-                        </RouterLink>
+                        <Dialog.Root>
+                            <Dialog.Trigger>
+                                <Card
+                                    key={card.type + card.content.id}
+                                    value={card}
+                                />
+                            </Dialog.Trigger>
+                            <Dialog.Content style={{ maxWidth: 450 }}>
+                                {card.type === CardType.KANJI && <Kanji value={card.content} />}
+                                {card.type === CardType.WORD && <Word value={card.content} />}
+                            </Dialog.Content>
+                        </Dialog.Root>
                     );
                 })}
                 <AddCardCard />

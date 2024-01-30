@@ -1,0 +1,19 @@
+.deck {
+}
+
+.deck__card {
+    transform: translateY(0);
+    transition: transform 0.5s cubic-bezier(0.5, -1, 0.5, 2);
+}
+
+.deck:hover .deck__card.deck__card--1 {
+    transform: translateY(-36px);
+}
+
+.deck:hover .deck__card.deck__card--2 {
+    transform: translateY(-24px);
+}
+
+.deck:hover .deck__card.deck__card--3 {
+    transform: translateY(-12px);
+}

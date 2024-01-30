@@ -1,0 +1,12 @@
+.card {
+    transition:
+        transform 0.5s cubic-bezier(0.5, -1, 0.5, 2),
+        box-shadow 0.5s cubic-bezier(0.5, -1, 0.5, 2);
+    transform-origin: center;
+    box-shadow: 1px 1px 5px 3px rgba(0, 0, 0, 0.05);
+}
+
+.card:hover {
+    transform: scale(1.1);
+    box-shadow: 1px 1px 10px 9px rgba(0, 0, 0, 0.04);
+}
