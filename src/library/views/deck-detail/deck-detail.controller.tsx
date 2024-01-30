@@ -1,4 +1,5 @@
 import { useDeleteDeckMutation } from '@momokado/library/api/delete-deck/delete-deck.mutation';
+import { useRemoveFromDeckMutation } from '@momokado/library/api/remove-from-deck/remove-from-deck.mutation';
 import { useRenameDeckMutation } from '@momokado/library/api/rename-deck/rename-deck.mutation';
 import { useRetrieveDeckQuery } from '@momokado/library/api/retrieve-deck/retrieve-deck.query';
 import { DeckDetailView } from '@momokado/library/views/deck-detail/deck-detail.view';
@@ -53,12 +54,33 @@ export function DeckDetailController({}: DeckDetailControllerProps): React.React
         [renameDeck, id, queryClient, deck],
     );
 
+    const { mutate: removeCard } = useRemoveFromDeckMutation();
+    const doRemoveCard = React.useCallback(
+        card => {
+            queryClient.setQueryData(['library', 'decks', deck!.id], {
+                id: deck!.id,
+                name: deck!.name,
+                cards: deck!.cards.filter(c => !(c.type === card.type && c.content.id === card.content.id)),
+            });
+            removeCard(
+                { id: deck!.id, card: card },
+                {
+                    onSuccess: () => {
+                        void queryClient.invalidateQueries({ queryKey: ['library', 'decks', parseInt(id!)] });
+                    },
+                },
+            );
+        },
+        [queryClient, deck, id, removeCard],
+    );
+
     if (isFetched) {
         return (
             <DeckDetailView
                 value={deck!}
                 onDelete={doDelete}
                 onRename={doRename}
+                onRemoveCard={doRemoveCard}
             />
         );
     }

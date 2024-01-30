@@ -2,6 +2,7 @@ import '@momokado/library/components/card/card.css';
 import { Card as CardModel } from '@momokado/library/models/card';
 import { CardType } from '@momokado/library/models/card-type';
 import { AspectRatio, Box, Flex, Heading } from '@radix-ui/themes';
+import React, { ForwardedRef, MouseEventHandler } from 'react';
 
 /**
  * The props for a card.
@@ -11,9 +12,20 @@ export interface CardProps {
      * The card.
      */
     value: CardModel;
+
+    /**
+     * On click prop.
+     */
+    onClick?: MouseEventHandler<HTMLDivElement>;
 }
 
-export function Card({ value }: CardProps): React.ReactNode {
+/**
+ * A card component.
+ */
+export const Card = React.forwardRef(function (
+    { value, onClick }: CardProps,
+    ref: ForwardedRef<HTMLDivElement>,
+): React.ReactNode {
     let title;
     switch (value.type) {
         case CardType.KANJI:
@@ -26,12 +38,14 @@ export function Card({ value }: CardProps): React.ReactNode {
     return (
         <Box
             p="3"
+            ref={ref}
             style={{
                 border: '1px solid var(--gray-5)',
                 borderRadius: 'max(var(--radius-4), var(--radius-full))',
                 backgroundColor: 'var(--color-background)',
             }}
             className="card"
+            onClick={onClick}
         >
             <AspectRatio
                 style={{
@@ -59,4 +73,4 @@ export function Card({ value }: CardProps): React.ReactNode {
             </AspectRatio>
         </Box>
     );
-}
+});
