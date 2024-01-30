@@ -51,7 +51,6 @@ export function useHoverScroll<T extends HTMLElement>(): MutableRefObject<T | nu
             const top = event.clientY - bbox.top;
             const right = bbox.right - event.clientX;
             const bottom = bbox.bottom - event.clientY;
-            console.log(event.clientX, event.clientY, bbox, left, top, right, bottom);
 
             if (left <= HOVER_SCROLL_THRESHOLD && right > HOVER_SCROLL_THRESHOLD) scrollDirection.x = -1;
             else if (right <= HOVER_SCROLL_THRESHOLD && left > HOVER_SCROLL_THRESHOLD) scrollDirection.x = 1;

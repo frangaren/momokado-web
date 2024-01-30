@@ -19,7 +19,7 @@ export function AppContainer({ children }: AppContainerProps): React.ReactNode {
         <RadixContainer
             size="2"
             mx="5"
-            mb="9"
+            pb="9"
         >
             {children}
         </RadixContainer>

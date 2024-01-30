@@ -2,6 +2,7 @@ import { Onboarding } from '@momokado/common/components/onboarding/onboarding';
 import { SearchBar } from '@momokado/dictionary/components/search-bar/search-bar';
 import { SearchResults } from '@momokado/dictionary/components/search-results/search-results';
 import { SearchResults as SearchResultsModel } from '@momokado/dictionary/models/search-result';
+import { Card } from '@momokado/library/models/card';
 import { Flex } from '@radix-ui/themes';
 import React from 'react';
 
@@ -38,6 +39,11 @@ export interface SearchViewProps {
      * Sign out event.
      */
     onSignOut?: () => void;
+
+    /**
+     * Save button factory.
+     */
+    saveFactory?: (card: Card) => React.ReactNode;
 }
 
 /**
@@ -48,6 +54,7 @@ export function SearchView({
     results,
     signedIn = false,
     signedOut = false,
+    saveFactory,
 }: SearchViewProps): React.ReactNode {
     return (
         <Flex
@@ -65,7 +72,12 @@ export function SearchView({
                     signedOut={signedOut}
                 />
             )}
-            {results && <SearchResults value={results} />}
+            {results && (
+                <SearchResults
+                    value={results}
+                    saveFactory={saveFactory}
+                />
+            )}
         </Flex>
     );
 }

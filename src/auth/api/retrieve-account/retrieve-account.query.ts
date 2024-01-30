@@ -12,6 +12,7 @@ const RETRIEVE_ACCOUNT_URL = ({ id }): string => `${API_URL}/1/auth/accounts/${i
 /**
  * Retrieve an account by id.
  * @param id The id of the account.
+ * @param options The options of the query.
  * @returns An account.
  */
 export function useRetrieveAccountQuery(
