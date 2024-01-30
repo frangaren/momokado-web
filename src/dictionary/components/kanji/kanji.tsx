@@ -15,6 +15,11 @@ export interface KanjiProps {
     value: KanjiModel;
 
     /**
+     * Should hide the kanji?
+     */
+    hiddenKanji?: boolean;
+
+    /**
      * Save button factory.
      */
     saveFactory?: (card: Card) => React.ReactNode;
@@ -23,7 +28,7 @@ export interface KanjiProps {
 /**
  * A kanji
  */
-export function Kanji({ value, saveFactory }: KanjiProps): React.ReactNode {
+export function Kanji({ value, saveFactory, hiddenKanji = false }: KanjiProps): React.ReactNode {
     const saveButton = React.useMemo(
         () => saveFactory?.({ type: CardType.KANJI, content: value }),
         [value, saveFactory],
@@ -37,18 +42,20 @@ export function Kanji({ value, saveFactory }: KanjiProps): React.ReactNode {
                 direction="row"
                 gap="2"
             >
-                <Flex
-                    direction="column"
-                    gap="2"
-                >
-                    <Heading
-                        size="9"
-                        weight="light"
+                {!hiddenKanji && (
+                    <Flex
+                        direction="column"
+                        gap="2"
                     >
-                        {value.kanji}
-                    </Heading>
-                    {saveButton}
-                </Flex>
+                        <Heading
+                            size="9"
+                            weight="light"
+                        >
+                            {value.kanji}
+                        </Heading>
+                        {saveButton}
+                    </Flex>
+                )}
                 <Flex
                     direction="column"
                     gap="2"

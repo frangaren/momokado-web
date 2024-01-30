@@ -1,0 +1,34 @@
+.direct-question__option {
+    border: 1px solid var(--gray-5);
+    border-radius: max(var(--radius-4), var(--radius-full));
+    background-color: var(--color-background);
+    transition:
+        background-color 0.5s ease-in-out,
+        border-color 0.5s ease-in-out;
+}
+
+.direct-question__option__letter {
+    transition: color 0.5s ease-in-out;
+}
+
+.direct-question.direct-question--unanswered .direct-question__option:hover {
+    background-color: var(--gray-a3);
+}
+
+.direct-question.direct-question--answered .direct-question__option {
+    border-color: var(--red-6);
+}
+
+.direct-question.direct-question--answered .direct-question__option.direct-question__option--solution {
+    border-color: var(--green-6);
+}
+
+.direct-question.direct-question--answered .direct-question__option__letter {
+    color: var(--red-10);
+}
+
+.direct-question.direct-question--answered
+    .direct-question__option.direct-question__option--solution
+    .direct-question__option__letter {
+    color: var(--green-10);
+}

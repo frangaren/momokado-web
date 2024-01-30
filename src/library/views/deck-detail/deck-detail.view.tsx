@@ -6,9 +6,10 @@ import { Card } from '@momokado/library/components/card/card';
 import { Card as CardModel } from '@momokado/library/models/card';
 import { CardType } from '@momokado/library/models/card-type';
 import { Deck } from '@momokado/library/models/deck';
-import { CheckIcon, Cross1Icon, MinusCircledIcon, Pencil1Icon, TrashIcon } from '@radix-ui/react-icons';
+import { CheckIcon, Cross1Icon, MinusCircledIcon, Pencil1Icon, RocketIcon, TrashIcon } from '@radix-ui/react-icons';
 import { Box, Button, Dialog, Flex, Grid, Heading, Popover, TextFieldInput } from '@radix-ui/themes';
 import React from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 
 /**
  * The deck detail props.
@@ -111,6 +112,14 @@ export function DeckDetailView({ value, onRename, onDelete, onRemoveCard }: Deck
                         </Popover.Content>
                     </Popover.Root>
                 </Bar.Start>
+                <Bar.End>
+                    <Button asChild>
+                        <RouterLink to={`/deck/${value.id}/study`}>
+                            <RocketIcon />
+                            Study
+                        </RouterLink>
+                    </Button>
+                </Bar.End>
             </Bar>
             <Grid
                 columns={{ initial: '2', sm: '4' }}
